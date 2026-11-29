@@ -30,11 +30,12 @@ export const calculators: CalculatorMeta[] = [
     href: "/calc/year-end-tax",
     title: "연말정산 환급액 계산기",
     shortTitle: "연말정산 환급액",
-    description: "소득·공제 항목을 넣으면 예상 환급액과 추가 납부액을 계산해 드립니다.",
+    description:
+      "2026년 귀속 기준. 근로소득공제부터 신용카드·연금계좌·의료비·월세 공제까지 넣으면 예상 환급액과 추가 납부액을 단계별로 계산합니다.",
     emoji: "🧾",
-    tags: ["세금", "13월의 월급"],
-    status: "soon",
-    updated: "2026-11-27",
+    tags: ["세금", "13월의 월급", "2026"],
+    status: "live",
+    updated: "2026-11-29",
   },
   {
     slug: "car-insurance",
