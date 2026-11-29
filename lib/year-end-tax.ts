@@ -604,7 +604,7 @@ function buildTips(ctx: TipContext): string[] {
 
   if (ctx.usedStandard) {
     tips.push(
-      `보장성보험·의료비·교육비·기부금·월세 세액공제 합계가 ${won(specialTotal)}으로 13만원보다 적어, 표준세액공제 13만원이 자동 적용되었습니다.`,
+      `보장성보험·의료비·교육비·기부금·월세 세액공제 합계가 ${won(specialTotal)}이라 13만원보다 적어, 표준세액공제 13만원이 자동 적용되었습니다.`,
     );
   } else {
     tips.push(

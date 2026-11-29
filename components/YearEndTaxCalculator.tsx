@@ -726,7 +726,7 @@ export default function YearEndTaxCalculator() {
               <dd className="font-bold tabular-nums text-ink-900">{won(result.card.eligible)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-ink-500">기본한도 ({result.card.baseLimitLabel})</dt>
+              <dt className="text-ink-500">기본공제 적용액 (한도 {won(result.card.baseLimit)})</dt>
               <dd className="font-bold tabular-nums text-ink-900">{won(result.card.base)}</dd>
             </div>
             <div className="flex justify-between gap-3">
@@ -799,10 +799,12 @@ export default function YearEndTaxCalculator() {
             주택자금(직접 입력) · 연금계좌 · 보장성보험 · 의료비(일반·본인·난임·미숙아) · 교육비 · 기부금 · 월세 ·
             표준세액공제 비교 · 근로소득세액공제 · 자녀세액공제 · 출산·입양 · 혼인세액공제 · 지방소득세
           </p>
-          <h3 className="mt-4 text-[13px] font-extrabold text-ink-900">반영하지 않는 항목</h3>
+          <h3 className="mt-4 text-[13px] font-extrabold text-ink-900">간소화·제외 항목</h3>
           <p className="mt-2 text-[11.5px] leading-relaxed text-ink-500">
-            세액감면(중소기업 취업자·연구인력 등) · 주택마련저축 · 장기주택저당차입금 이자 · 정치자금·고향사랑기부금 ·
-            부녀자·한부모 공제 · ISA 전환 추가한도 · 비과세소득 · 중도 입·퇴사 · 종교인소득 · 사업소득
+            보험료·의료비·교육비·기부금·연금계좌·월세 등은 홈택스 간소화 서비스 자료로 자동 채워지므로, 1월 개통 후
+            실제 금액으로 다시 확인하세요. 이 계산기는 세액감면(중소기업 취업자·연구인력 등) · 주택마련저축 ·
+            장기주택저당차입금 이자 · 정치자금·고향사랑기부금 · 부녀자·한부모 공제 · ISA 전환 추가한도 · 비과세소득 ·
+            중도 입·퇴사 · 종교인소득 · 사업소득을 반영하지 않습니다.
           </p>
         </div>
       </div>
