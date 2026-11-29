@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { getPost, getAllPosts, formatDate } from "@/lib/posts";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -75,10 +76,13 @@ export default async function PostPage({ params }: Params) {
           {post.title}
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-500">{post.description}</p>
-        <p className="mt-4 text-[12px] font-medium text-ink-500">
-          {site.author} · {formatDate(post.date)} 발행
-          {post.updated ? ` · ${formatDate(post.updated)} 업데이트` : ""}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[12px] font-medium text-ink-500">
+            {site.author} · {formatDate(post.date)} 발행
+            {post.updated ? ` · ${formatDate(post.updated)} 업데이트` : ""}
+          </p>
+          <CopyLinkButton />
+        </div>
       </header>
 
       <div

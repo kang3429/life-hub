@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import YearEndTaxCalculator from "@/components/YearEndTaxCalculator";
 import { absoluteUrl, site } from "@/lib/site";
 import { getLatestPosts } from "@/lib/posts";
@@ -109,6 +110,7 @@ export default function YearEndTaxPage() {
             세금 · 13월의 월급
           </span>
           <span className="text-[11px] font-medium text-ink-500">기준일 2026.11.29 · 2026년 귀속 반영</span>
+          <CopyLinkButton className="ml-auto" />
         </div>
         <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-ink-900 sm:text-3xl">
           연말정산 환급액 계산기
