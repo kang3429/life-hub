@@ -57,8 +57,10 @@ export type YearEndTaxInput = {
   retirementPension: number;
   /** 보장성보험료 */
   protectionInsurance: number;
-  /** 일반 의료비(본인·6세 이하·65세 이상·장애인 의료비 제외분) */
+  /** 일반 의료비(연 700만원 한도) */
   medicalGeneral: number;
+  /** 본인·6세 이하·65세 이상·장애인 의료비(한도 없음) */
+  medicalUnlimited: number;
   /** 난임시술비 */
   medicalInfertility: number;
   /** 미숙아·선천성이상아 의료비 */
@@ -90,9 +92,9 @@ export type YearEndTaxInput = {
 /** 근로소득공제 구간(소득세법 제47조). 공제한도 2,000만원 */
 export const EARNED_INCOME_BRACKETS = [
   { upTo: 5_000_000, rate: 0.7, base: 0, from: 0, label: "500만원 이하 70%" },
-  { upTo: 15_000_000, rate: 0.4, base: 3_500_000, from: 5_000_000, label: "500만~1,500만원 350만원+40%" },
-  { upTo: 45_000_000, rate: 0.15, base: 7_500_000, from: 15_000_000, label: "1,500만~4,500만원 750만원+15%" },
-  { upTo: 100_000_000, rate: 0.05, base: 12_000_000, from: 45_000_000, label: "4,500만~1억원 1,200만원+5%" },
+  { upTo: 15_000_000, rate: 0.4, base: 3_500_000, from: 5_000_000, label: "350만원 + (500만원 초과분 × 40%)" },
+  { upTo: 45_000_000, rate: 0.15, base: 7_500_000, from: 15_000_000, label: "750만원 + (1,500만원 초과분 × 15%)" },
+  { upTo: 100_000_000, rate: 0.05, base: 12_000_000, from: 45_000_000, label: "1,200만원 + (4,500만원 초과분 × 5%)" },
   {
     upTo: Number.POSITIVE_INFINITY,
     rate: 0.02,
@@ -123,13 +125,32 @@ export const STANDARD_TAX_CREDIT = 130_000;
 export const AGGREGATE_DEDUCTION_CAP = 25_000_000;
 export const LOCAL_INCOME_TAX_RATE = 0.1;
 
-/** 2026년 근로자 부담 4대보험료율(비과세 제외 보수 기준) */
-export const INSURANCE_RATES = {
-  nationalPensionEmployee: 0.0475,
-  healthInsuranceEmployee: 0.040674, // 건강보험 7.19% + 장기요양 0.9448%의 근로자 50%
-  employmentInsuranceEmployee: 0.009,
-  pensionIncomeCapMonthly: 6_590_000,
-  pensionIncomeFloorMonthly: 410_000,
+/**
+ * 근로자 부담 4대보험료율(비과세 제외 보수 기준).
+ * 2025년: 국민연금 9%(근로자 4.5%), 건강보험 7.09%+장기요양 0.9182%(근로자 4.0041%), 고용 0.9%
+ * 2026년: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%+장기요양 0.9448%(근로자 4.0674%), 고용 0.9%
+ */
+export const INSURANCE_RATES: Record<TaxYear, {
+  nationalPensionEmployee: number;
+  healthAndCareEmployee: number;
+  employmentEmployee: number;
+  pensionIncomeCapMonthly: number;
+  pensionIncomeFloorMonthly: number;
+}> = {
+  2025: {
+    nationalPensionEmployee: 0.045,
+    healthAndCareEmployee: 0.040041,
+    employmentEmployee: 0.009,
+    pensionIncomeCapMonthly: 6_370_000,
+    pensionIncomeFloorMonthly: 400_000,
+  },
+  2026: {
+    nationalPensionEmployee: 0.0475,
+    healthAndCareEmployee: 0.040674,
+    employmentEmployee: 0.009,
+    pensionIncomeCapMonthly: 6_590_000,
+    pensionIncomeFloorMonthly: 410_000,
+  },
 };
 
 export type CardDetail = {
@@ -324,6 +345,7 @@ function pensionCreditBase(input: YearEndTaxInput): { base: number; rate: number
 
 function medicalCredit(input: YearEndTaxInput): { credit: number; base: number; threshold: number } {
   const generalCapped = Math.min(clampPositive(input.medicalGeneral), 7_000_000);
+  const unlimited = clampPositive(input.medicalUnlimited);
   const infertility = clampPositive(input.medicalInfertility);
   const premature = clampPositive(input.medicalPremature);
   const threshold = input.grossSalary * 0.03;
@@ -331,14 +353,16 @@ function medicalCredit(input: YearEndTaxInput): { credit: number; base: number; 
   let remaining = threshold;
   const generalExcess = Math.max(0, generalCapped - remaining);
   remaining = Math.max(0, remaining - generalCapped);
+  const unlimitedExcess = Math.max(0, unlimited - remaining);
+  remaining = Math.max(0, remaining - unlimited);
   const infertilityExcess = Math.max(0, infertility - remaining);
   remaining = Math.max(0, remaining - infertility);
   const prematureExcess = Math.max(0, premature - remaining);
 
-  const credit = generalExcess * 0.15 + infertilityExcess * 0.3 + prematureExcess * 0.2;
+  const credit = (generalExcess + unlimitedExcess) * 0.15 + infertilityExcess * 0.3 + prematureExcess * 0.2;
   return {
     credit: roundWon(credit),
-    base: roundWon(generalExcess + infertilityExcess + prematureExcess),
+    base: roundWon(generalExcess + unlimitedExcess + infertilityExcess + prematureExcess),
     threshold: roundWon(threshold),
   };
 }
@@ -368,14 +392,13 @@ function rentCredit(input: YearEndTaxInput): { credit: number; base: number; rat
 }
 
 /** 자동 추정 4대보험료(2026년 요율, 비과세·상·하한 단순 적용) */
-export function estimateInsurance(gross: number): { nationalPension: number; healthInsurance: number } {
+export function estimateInsurance(gross: number, taxYear: TaxYear): { nationalPension: number; healthInsurance: number } {
+  const rates = INSURANCE_RATES[taxYear];
   const monthly = gross / 12;
-  const pensionBase = Math.min(Math.max(monthly, INSURANCE_RATES.pensionIncomeFloorMonthly), INSURANCE_RATES.pensionIncomeCapMonthly);
+  const pensionBase = Math.min(Math.max(monthly, rates.pensionIncomeFloorMonthly), rates.pensionIncomeCapMonthly);
   return {
-    nationalPension: roundWon(pensionBase * INSURANCE_RATES.nationalPensionEmployee * 12),
-    healthInsurance: roundWon(
-      gross * (INSURANCE_RATES.healthInsuranceEmployee + INSURANCE_RATES.employmentInsuranceEmployee),
-    ),
+    nationalPension: roundWon(pensionBase * rates.nationalPensionEmployee * 12),
+    healthInsurance: roundWon(gross * (rates.healthAndCareEmployee + rates.employmentEmployee)),
   };
 }
 
@@ -402,7 +425,7 @@ export function calculateYearEndTax(input: YearEndTaxInput): YearEndTaxResult {
 
   const insurance =
     input.insuranceMode === "auto"
-      ? estimateInsurance(gross)
+      ? estimateInsurance(gross, input.taxYear)
       : {
           nationalPension: roundWon(clampPositive(input.nationalPension)),
           healthInsurance: roundWon(clampPositive(input.healthInsurance)),
@@ -468,7 +491,11 @@ export function calculateYearEndTax(input: YearEndTaxInput): YearEndTaxResult {
     specialTotal,
     usedStandard,
     medicalThreshold: medical.threshold,
-    medicalTotal: clampPositive(input.medicalGeneral) + clampPositive(input.medicalInfertility) + clampPositive(input.medicalPremature),
+    medicalTotal:
+      clampPositive(input.medicalGeneral) +
+      clampPositive(input.medicalUnlimited) +
+      clampPositive(input.medicalInfertility) +
+      clampPositive(input.medicalPremature),
     rent,
     taxableBase,
   });
@@ -664,6 +691,7 @@ export const DEFAULT_INPUT: YearEndTaxInput = {
   retirementPension: 0,
   protectionInsurance: 0,
   medicalGeneral: 0,
+  medicalUnlimited: 0,
   medicalInfertility: 0,
   medicalPremature: 0,
   educationSelf: 0,

@@ -365,8 +365,9 @@ export default function YearEndTaxCalculator() {
           </div>
           {input.insuranceMode === "auto" ? (
             <p className="mt-3 rounded-xl bg-ink-50 px-3 py-2.5 text-[11.5px] leading-relaxed text-ink-500">
-              2026년 요율(국민연금 4.75%, 건강·장기요양 4.0674%, 고용 0.9%)로 계산합니다. 기준소득월액 상한 659만원을
-              적용하고, 비과세소득은 반영하지 않아 실제 고지액과 차이가 날 수 있습니다.
+              {input.taxYear === 2026
+                ? "2026년 요율(국민연금 4.75%, 건강·장기요양 4.0674%, 고용 0.9%)로 계산합니다. 기준소득월액 상한 659만원을 적용하고, 비과세소득은 반영하지 않아 실제 고지액과 차이가 날 수 있습니다."
+                : "2025년 요율(국민연금 4.5%, 건강·장기요양 4.0041%, 고용 0.9%)로 계산합니다. 기준소득월액 상한 637만원을 적용하고, 비과세소득은 반영하지 않아 실제 고지액과 차이가 날 수 있습니다."}
             </p>
           ) : (
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -466,9 +467,16 @@ export default function YearEndTaxCalculator() {
             <MoneyInput
               id="medical-general"
               label="일반 의료비"
-              hint="한도 700만원. 본인·6세 이하·65세 이상·장애인 의료비는 별도"
+              hint="연 700만원 한도, 15%"
               value={input.medicalGeneral}
               onChange={(value) => set("medicalGeneral", value)}
+            />
+            <MoneyInput
+              id="medical-unlimited"
+              label="본인·6세 이하·65세 이상·장애인 의료비"
+              hint="한도 없음, 15%"
+              value={input.medicalUnlimited}
+              onChange={(value) => set("medicalUnlimited", value)}
             />
             <MoneyInput
               id="medical-infertility"
@@ -788,7 +796,7 @@ export default function YearEndTaxCalculator() {
           <h3 className="text-[13px] font-extrabold text-ink-900">이 계산기가 반영하는 항목</h3>
           <p className="mt-2 text-[11.5px] leading-relaxed text-ink-700">
             근로소득공제 · 인적공제(기본·경로·장애) · 국민연금 · 건강·장기요양·고용보험 · 신용카드 등 소득공제 ·
-            주택자금(직접 입력) · 연금계좌 · 보장성보험 · 의료비(일반·난임·미숙아) · 교육비 · 기부금 · 월세 ·
+            주택자금(직접 입력) · 연금계좌 · 보장성보험 · 의료비(일반·본인·난임·미숙아) · 교육비 · 기부금 · 월세 ·
             표준세액공제 비교 · 근로소득세액공제 · 자녀세액공제 · 출산·입양 · 혼인세액공제 · 지방소득세
           </p>
           <h3 className="mt-4 text-[13px] font-extrabold text-ink-900">반영하지 않는 항목</h3>
