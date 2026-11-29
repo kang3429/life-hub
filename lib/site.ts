@@ -12,6 +12,10 @@ export const site = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gyesanhub.com").replace(/\/$/, ""),
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "ca-pub-1119881183254757",
   adsenseSlotInArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE ?? "",
+  /** 네이버 서치어드바이저 소유확인 코드(HTML 태그 방식). layout.tsx가 메타태그로 넣습니다. */
+  naverSiteVerification:
+    process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ??
+    "ff06bfea5f5bcc668bd48b99fee063a3b7ebe12d",
   author: "계산허브 편집팀",
   contactEmail: "kang342982@gmail.com",
   locale: "ko_KR",
