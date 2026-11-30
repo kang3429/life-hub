@@ -96,9 +96,9 @@ export default async function PostPage({ params }: Params) {
         <p className="font-bold text-ink-900">이 글의 기준</p>
         <p className="mt-1.5">
           공개된 공식 자료를 기준으로 정리했지만, 제도는 예고 없이 바뀔 수 있습니다. 신청·지급 전에는 소관 기관의 최신
-          안내를 한 번 더 확인하세요. 수정이 필요한 내용은 문의로 알려 주시면 바로 반영합니다.
+          안내를 한 번 더 확인하세요. 수정이 필요한 내용은 사이트 소개 페이지의 문의 안내를 참고해 알려 주시면 바로
+          반영합니다.
         </p>
-        <p className="mt-2 text-ink-500">문의: {site.contactEmail}</p>
       </div>
 
       <div className="mt-6">

@@ -17,7 +17,6 @@ export const site = {
     process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ??
     "ff06bfea5f5bcc668bd48b99fee063a3b7ebe12d",
   author: "계산허브 편집팀",
-  contactEmail: "kang342982@gmail.com",
   locale: "ko_KR",
 } as const;
 
