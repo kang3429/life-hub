@@ -38,7 +38,10 @@ export default function SiteFooter() {
             광고 수익은 콘텐츠 제작과 데이터 갱신에 사용됩니다.
           </p>
           <p className="pt-2 text-ink-500/80">
-            © {new Date().getFullYear()} {site.name}.
+            © {new Date().getFullYear()} {site.name}. 문의:{" "}
+            <a href={`mailto:${site.contactEmail}`} className="hover:text-brand-700 hover:underline">
+              {site.contactEmail}
+            </a>
           </p>
         </div>
       </div>

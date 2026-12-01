@@ -56,8 +56,11 @@ export default function AboutPage() {
       <section className="mt-8">
         <h2 className="text-lg font-extrabold text-ink-900">문의</h2>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
-          잘못된 정보 제보, 추가되었으면 하는 계산기 제안은 사이트 운영자에게 접수해 주시면 확인 후 반영하겠습니다.
-          운영자의 개인 연락처는 사이트에 공개하지 않습니다.
+          잘못된 정보 제보, 추가되었으면 하는 계산기 제안은{" "}
+          <a href={`mailto:${site.contactEmail}`} className="font-semibold text-brand-700 hover:underline">
+            {site.contactEmail}
+          </a>
+          로 보내 주세요. 확인 후 반영하겠습니다.
         </p>
       </section>
 
