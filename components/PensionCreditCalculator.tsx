@@ -468,8 +468,8 @@ export default function PensionCreditCalculator() {
             </p>
           ) : (
             <p className="mt-3 rounded-xl bg-ink-50 px-3 py-2.5 text-[12px] font-semibold leading-relaxed text-ink-700">
-              올해 공제 한도를 모두 채웠습니다. 연금저축에 더 넣은 금액은 공제되지 않으니 IRP로 옮겨 담지 않도록
-              확인하세요.
+              올해 공제 한도를 모두 채웠습니다. 더 넣어도 2026년 귀속 공제는 늘지 않으니, 추가 납입은 2027년 공제로 넘기는 편이
+              낫습니다.
             </p>
           )}
 

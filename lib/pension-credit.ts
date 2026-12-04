@@ -349,7 +349,9 @@ function buildTips(ctx: TipContext): string[] {
     );
     if ((ctx.effectiveLimit ?? 0) > 0 && ctx.usableRoom === 0) {
       tips.push(
-        `지금 납입액으로는 결정세액 한도(약 ${won(ctx.effectiveLimit ?? 0)}까지 공제)를 이미 넘었습니다. 더 넣어도 올해 돌려받는 세금은 늘지 않습니다.`,
+        `결정세액 ${won(ctx.determinedIncomeTax ?? 0)}으로는 공제 대상 약 ${won(
+          ctx.effectiveLimit ?? 0,
+        )}까지만 효과가 있습니다. 이미 그 선을 넘어 더 넣어도 올해 돌려받는 세금은 늘지 않습니다.`,
       );
     }
   } else if (ctx.determinedIncomeTax !== null && ctx.usableRoom > 0) {
@@ -362,7 +364,7 @@ function buildTips(ctx: TipContext): string[] {
 
   if (!ctx.capped && input.determinedTaxMode === "sufficient" && ctx.totalRecognized > 0) {
     tips.push(
-      `결정세액을 넣지 않아 "낼 세금이 충분하다"고 보고 계산했습니다. 실제 환급액은 지난해 원천징수영수증의 결정세액까지만 줄어들므로, 결정세액이 작으면 결과보다 적게 돌려받습니다.`,
+      `결정세액을 넣지 않아 “낼 세금이 충분하다”고 보고 계산했습니다. 실제 환급액은 지난해 원천징수영수증의 결정세액까지만 줄어들므로, 결정세액이 작으면 결과보다 적게 돌려받습니다.`,
     );
   }
 
