@@ -38,6 +38,18 @@ export const calculators: CalculatorMeta[] = [
     updated: "2026-11-29",
   },
   {
+    slug: "pension-credit",
+    href: "/calc/pension-credit",
+    title: "연금저축·IRP 세액공제 계산기",
+    shortTitle: "연금저축·IRP 세액공제",
+    description:
+      "2026년 귀속 기준. 총급여와 납입액을 넣으면 연금저축 600만원·합산 900만원 한도, 공제율 15%·12%, 지방소득세까지 포함한 환급액과 연말까지 남은 한도를 계산합니다.",
+    emoji: "🏦",
+    tags: ["연금저축", "IRP", "세액공제"],
+    status: "live",
+    updated: "2026-12-04",
+  },
+  {
     slug: "car-insurance",
     href: "/calc/car-insurance",
     title: "자동차보험료 비교 계산기",

@@ -6,7 +6,7 @@ import { calculators } from "@/lib/calculators";
 export const metadata: Metadata = {
   title: "계산기 · 웹툴 전체 보기",
   description:
-    "K-패스 환급액, 연말정산, 자동차보험료, 다자녀 혜택, 전기요금까지 생활비와 직결되는 계산기를 한곳에서 확인하세요.",
+    "K-패스 환급액, 연말정산, 연금저축·IRP 세액공제, 자동차보험료, 다자녀 혜택, 전기요금까지 생활비와 직결되는 계산기를 한곳에서 확인하세요.",
   alternates: { canonical: "/calc" },
 };
 
