@@ -32,6 +32,7 @@ const base: PensionCreditInput = {
   pensionSavings: 0,
   retirementPension: 0,
   isaTransfer: 0,
+  isaDestination: "irp",
   determinedTaxMode: "sufficient",
   determinedTax: 0,
   determinedTaxIncludesLocal: false,
@@ -164,6 +165,27 @@ check("ISA 0 추가 한도", isaAdditionalLimit(0), 0);
   const r = calc({ pensionSavings: 6_000_000, retirementPension: 3_000_000, isaTransfer: 5_000_000 });
   check("ISA 500만 공제 대상", r.totalRecognized, 9_500_000);
   check("ISA 500만 환급액", r.totalCredit, 1_567_500);
+}
+{
+  // ISA 전환금만 있고 다른 납입이 없는 경우: IRP로 옮기면 기본 900만원을 전환금으로 채운다.
+  const r = calc({ isaTransfer: 30_000_000, isaDestination: "irp" });
+  check("ISA 단독·IRP 전환 기본 공제", r.baseRecognized, 9_000_000);
+  check("ISA 단독·IRP 전환 공제 대상", r.totalRecognized, 12_000_000);
+  check("ISA 단독·IRP 전환 환급액", r.totalCredit, 1_980_000);
+  check("ISA 단독·IRP 전환 연금저축 여력", r.savingsRoom, 6_000_000);
+}
+{
+  // 같은 전환금을 연금저축으로 옮기면 600만원 한도가 먼저 적용된다.
+  const r = calc({ isaTransfer: 30_000_000, isaDestination: "savings" });
+  check("ISA 단독·연금저축 전환 공제 대상", r.totalRecognized, 9_000_000);
+  check("ISA 단독·연금저축 전환 연금저축 인정", r.savingsRecognized, 6_000_000);
+  check("ISA 단독·연금저축 전환 환급액", r.totalCredit, 1_485_000);
+  check("ISA 단독·연금저축 전환 빠진 금액", r.excluded, 21_000_000);
+}
+{
+  const r = calc({ isaTransfer: 5_000_000, isaDestination: "savings" });
+  check("ISA 500만·연금저축 전환 공제 대상", r.totalRecognized, 5_500_000);
+  check("ISA 500만·연금저축 전환 환급액", r.totalCredit, 907_500);
 }
 {
   const r = calc({

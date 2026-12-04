@@ -17,6 +17,7 @@
  */
 
 export type IncomeType = "salary" | "comprehensive";
+export type IsaDestination = "savings" | "irp";
 
 /** 기준선: 근로소득만 있으면 총급여 5,500만원, 그 밖의 소득이 있으면 종합소득금액 4,500만원 */
 export const INCOME_THRESHOLD: Record<IncomeType, number> = {
@@ -42,6 +43,8 @@ export type PensionCreditInput = {
   retirementPension: number;
   /** ISA 만기 후 연금계좌로 전환한 금액(옮긴 해에만 추가 한도) */
   isaTransfer: number;
+  /** ISA 전환금을 넣은 계좌 — 연금저축이면 600만원 한도부터 적용된다 */
+  isaDestination: IsaDestination;
   /**
    * 결정세액 입력 방식.
    * sufficient: 입력하지 않고 "낼 세금이 충분하다"고 보고 계산
@@ -66,6 +69,11 @@ export type PensionCreditResult = {
   savingsPaid: number;
   irpPaid: number;
   isaTransfer: number;
+  isaDestination: IsaDestination;
+  /** ISA 전환금을 포함한 연금저축 납입액 */
+  savingsContribution: number;
+  /** ISA 전환금을 포함한 IRP 납입액 */
+  irpContribution: number;
   /** 연금저축 600만원 한도 안에서 인정된 금액 */
   savingsRecognized: number;
   /** 연금저축 인정액과 합쳐 900만원 한도 안에서 인정된 IRP 금액 */
@@ -76,6 +84,8 @@ export type PensionCreditResult = {
   isaRecognized: number;
   /** 최종 공제 대상 인정 금액 */
   totalRecognized: number;
+  /** 입력한 납입액 합계(ISA 전환금 포함) */
+  totalPaid: number;
   /** 공제 대상에서 빠진 납입액 */
   excluded: number;
   /** 연금저축 600만원 초과분 */
@@ -153,13 +163,16 @@ export function calculatePensionCredit(input: PensionCreditInput): PensionCredit
   const savingsPaid = clampPositive(input.pensionSavings);
   const irpPaid = clampPositive(input.retirementPension);
   const isaTransfer = clampPositive(input.isaTransfer);
+  const isaDestination = input.isaDestination;
+  const savingsContribution = savingsPaid + (isaDestination === "savings" ? isaTransfer : 0);
+  const irpContribution = irpPaid + (isaDestination === "irp" ? isaTransfer : 0);
 
-  // 1단계: 연금저축을 600만원에서 자른다.
-  const savingsRecognized = Math.min(savingsPaid, SAVINGS_CAP);
-  const savingsExcluded = savingsPaid - savingsRecognized;
+  // 1단계: 연금저축을 600만원에서 자른다. ISA 전환금을 연금저축에 넣었다면 여기에 포함된다.
+  const savingsRecognized = Math.min(savingsContribution, SAVINGS_CAP);
+  const savingsExcluded = savingsContribution - savingsRecognized;
 
   // 2단계: 자른 금액에 퇴직연금 납입액을 더해 900만원에서 다시 자른다.
-  const combinedRaw = savingsRecognized + irpPaid;
+  const combinedRaw = savingsRecognized + irpContribution;
   const baseRecognized = Math.min(combinedRaw, TOTAL_CAP);
   const irpRecognized = Math.max(0, baseRecognized - savingsRecognized);
   const combinedExcluded = Math.max(0, combinedRaw - TOTAL_CAP);
@@ -168,7 +181,8 @@ export function calculatePensionCredit(input: PensionCreditInput): PensionCredit
   const isaRecognized = isaAdditionalLimit(isaTransfer);
   const totalRecognized = baseRecognized + isaRecognized;
 
-  const excluded = savingsExcluded + combinedExcluded;
+  const totalPaid = savingsPaid + irpPaid + isaTransfer;
+  const excluded = Math.max(0, totalPaid - totalRecognized);
 
   const incomeTaxCredit = Math.round(totalRecognized * rate);
   const localTaxCredit = Math.round(incomeTaxCredit * LOCAL_INCOME_TAX_RATE);
@@ -193,7 +207,7 @@ export function calculatePensionCredit(input: PensionCreditInput): PensionCredit
   const effectiveLimit =
     determinedIncomeTax === null || rate === 0 ? null : Math.floor(determinedIncomeTax / rate);
 
-  const savingsRoom = Math.max(0, SAVINGS_CAP - savingsPaid);
+  const savingsRoom = Math.max(0, SAVINGS_CAP - savingsContribution);
   const irpRoom = Math.max(0, TOTAL_CAP - baseRecognized);
   const usableRoom =
     effectiveLimit === null ? irpRoom : Math.max(0, Math.min(irpRoom, effectiveLimit - totalRecognized));
@@ -211,11 +225,15 @@ export function calculatePensionCredit(input: PensionCreditInput): PensionCredit
     savingsPaid,
     irpPaid,
     isaTransfer,
+    isaDestination,
+    savingsContribution,
+    irpContribution,
     savingsRecognized,
     irpRecognized,
     baseRecognized,
     isaRecognized,
     totalRecognized,
+    totalPaid,
     excluded,
     savingsExcluded,
     combinedExcluded,
@@ -243,11 +261,15 @@ export function calculatePensionCredit(input: PensionCreditInput): PensionCredit
     savingsPaid,
     irpPaid,
     isaTransfer,
+    isaDestination,
+    savingsContribution,
+    irpContribution,
     savingsRecognized,
     irpRecognized,
     baseRecognized,
     isaRecognized,
     totalRecognized,
+    totalPaid,
     excluded,
     savingsExcluded,
     combinedExcluded,
@@ -283,11 +305,17 @@ type TipContext = {
   savingsPaid: number;
   irpPaid: number;
   isaTransfer: number;
+  isaDestination: IsaDestination;
+  /** ISA 전환금을 포함한 연금저축 납입액 */
+  savingsContribution: number;
+  /** ISA 전환금을 포함한 IRP 납입액 */
+  irpContribution: number;
   savingsRecognized: number;
   irpRecognized: number;
   baseRecognized: number;
   isaRecognized: number;
   totalRecognized: number;
+  totalPaid: number;
   excluded: number;
   savingsExcluded: number;
   combinedExcluded: number;
@@ -310,22 +338,26 @@ function buildTips(ctx: TipContext): string[] {
   const tips: string[] = [];
   const { input, rate, rateWithLocal, savingsPaid, irpPaid } = ctx;
 
-  if (ctx.savingsExcluded > 0) {
+  if (ctx.savingsExcluded > 0 && ctx.isaTransfer === 0) {
     tips.push(
-      `연금저축에 ${won(ctx.savingsExcluded)}이 600만원 한도를 넘어 공제 대상에서 빠졌습니다. 같은 금액을 IRP·DC 추가납입으로 넣었다면 900만원 한도 안에서 공제받을 수 있었습니다.`,
+      `연금저축(ISA 전환 포함)에 넣은 ${won(ctx.savingsExcluded)}이 600만원 한도를 넘어 공제 대상에서 빠졌습니다. 같은 금액을 IRP·DC 추가납입으로 넣었다면 900만원 한도 안에서 공제받을 수 있었습니다.`,
     );
   }
-  if (ctx.combinedExcluded > 0) {
+  if (ctx.combinedExcluded > 0 && ctx.isaTransfer === 0) {
     tips.push(
       `연금저축 600만원 이내 금액과 IRP를 합친 ${won(ctx.combinedExcluded)}이 900만원 한도를 넘어 공제되지 않았습니다. 빠진 금액은 나중에 인출할 때 세금이 붙지 않는 과세제외금액으로 남습니다.`,
     );
   }
   if (ctx.isaRecognized > 0) {
     tips.push(
-      `ISA 만기 전환금액 ${won(ctx.isaTransfer)}에 대해 추가 한도 ${won(ctx.isaRecognized)}을 적용했습니다. 추가 한도는 전환금액의 10%와 300만원 중 적은 금액이고, 옮긴 해에만 쓸 수 있습니다.`,
+      `ISA 만기 전환금액 ${won(ctx.isaTransfer)}은 ${
+        ctx.isaDestination === "savings" ? "연금저축" : "IRP"
+      } 납입액으로 보아 900만원 한도에 반영하고, 추가 한도 ${won(
+        ctx.isaRecognized,
+      )}을 적용했습니다. 추가 한도는 전환금액의 10%와 300만원 중 적은 금액이고, 옮긴 해에만 쓸 수 있습니다.`,
     );
   }
-  if (savingsPaid > 0 && irpPaid === 0 && ctx.savingsRoom === 0 && ctx.irpRoom > 0) {
+  if (ctx.savingsContribution > 0 && ctx.irpContribution === 0 && ctx.savingsRoom === 0 && ctx.irpRoom > 0) {
     tips.push(
       `연금저축 한도(600만원)를 다 채웠습니다. 900만원까지 공제받으려면 남은 ${won(ctx.irpRoom)}을 IRP·DC 추가납입으로 넣어야 합니다.`,
     );
@@ -403,6 +435,7 @@ export const DEFAULT_PENSION_INPUT: PensionCreditInput = {
   pensionSavings: 3_000_000,
   retirementPension: 1_000_000,
   isaTransfer: 0,
+  isaDestination: "irp",
   determinedTaxMode: "sufficient",
   determinedTax: 0,
   determinedTaxIncludesLocal: false,

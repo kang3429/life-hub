@@ -8,6 +8,7 @@ import {
   TOTAL_CAP,
   calculatePensionCredit,
   type IncomeType,
+  type IsaDestination,
   type PensionCreditInput,
 } from "@/lib/pension-credit";
 
@@ -282,12 +283,12 @@ export default function PensionCreditCalculator() {
 
           {result.excluded > 0 && (
             <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2.5 text-[11.5px] leading-relaxed text-amber-800">
-              입력한 {won(result.savingsPaid + result.irpPaid)} 가운데 {won(result.excluded)}이 한도를 넘어 공제 대상에서
-              빠졌습니다.
-              {result.savingsExcluded > 0 && ` 연금저축 600만원 초과 ${won(result.savingsExcluded)}`}
-              {result.savingsExcluded > 0 && result.combinedExcluded > 0 && ","}
-              {result.combinedExcluded > 0 && ` 합산 900만원 초과 ${won(result.combinedExcluded)}`}
-              입니다. 빠진 금액은 나중에 세금 없이 꺼낼 수 있는 과세제외금액이 되지만, 올해 공제 혜택은 없습니다.
+              입력한 {won(result.totalPaid)} 가운데 {won(result.excluded)}이 한도를 넘어 공제 대상에서 빠졌습니다.
+              {result.isaTransfer === 0 && result.savingsExcluded > 0 && ` 연금저축 600만원 초과 ${won(result.savingsExcluded)}`}
+              {result.isaTransfer === 0 && result.savingsExcluded > 0 && result.combinedExcluded > 0 && ","}
+              {result.isaTransfer === 0 && result.combinedExcluded > 0 && ` 합산 900만원 초과 ${won(result.combinedExcluded)}`}
+              {result.isaTransfer === 0 ? "입니다." : ""} 빠진 금액은 나중에 세금 없이 꺼낼 수 있는 과세제외금액이
+              되지만, 올해 공제 혜택은 없습니다.
             </p>
           )}
         </div>
@@ -310,6 +311,19 @@ export default function PensionCreditCalculator() {
               placeholder="0"
             />
           </div>
+          {input.isaTransfer > 0 && (
+            <div className="mt-3">
+              <Segmented
+                legend="옮긴 계좌"
+                value={input.isaDestination}
+                onChange={(value) => set("isaDestination", value as IsaDestination)}
+                options={[
+                  { id: "savings" as IsaDestination, label: "연금저축", sub: "600만원 한도부터" },
+                  { id: "irp" as IsaDestination, label: "IRP·DC", sub: "900만원 한도부터" },
+                ]}
+              />
+            </div>
+          )}
           {result.isaRecognized > 0 && (
             <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2.5 text-[11.5px] leading-relaxed text-brand-900">
               추가 한도 <strong className="font-bold">{won(result.isaRecognized)}</strong>이 적용되어 공제 대상이{" "}
@@ -488,13 +502,33 @@ export default function PensionCreditCalculator() {
             <StepRow
               label="연금저축 납입액"
               value={result.savingsPaid}
-              note={result.savingsExcluded > 0 ? `600만원 초과 ${won(result.savingsExcluded)} 제외` : "연 600만원 한도"}
+              note={
+                result.isaTransfer === 0 && result.savingsExcluded > 0
+                  ? `600만원 초과 ${won(result.savingsExcluded)} 제외`
+                  : "연 600만원 한도"
+              }
             />
-            <StepRow label="연금저축 인정액" value={result.savingsRecognized} emphasis />
             <StepRow
               label="IRP·DC 추가납입액"
               value={result.irpPaid}
-              note={result.combinedExcluded > 0 ? `합산 900만원 초과 ${won(result.combinedExcluded)} 제외` : "합산 한도 안"}
+              note={
+                result.isaTransfer === 0 && result.combinedExcluded > 0
+                  ? `합산 900만원 초과 ${won(result.combinedExcluded)} 제외`
+                  : "합산 한도 안"
+              }
+            />
+            {result.isaTransfer > 0 && (
+              <StepRow
+                label="ISA 만기 전환금"
+                value={result.isaTransfer}
+                note={result.isaDestination === "savings" ? "연금저축으로 전환" : "IRP·DC로 전환"}
+              />
+            )}
+            <StepRow
+              label="연금저축 인정액"
+              value={result.savingsRecognized}
+              emphasis
+              note={result.isaDestination === "savings" && result.isaTransfer > 0 ? "ISA 전환금 포함" : undefined}
             />
             <StepRow label="IRP 인정액" value={result.irpRecognized} emphasis />
             <StepRow label="공제 대상 (기본 한도)" value={result.baseRecognized} emphasis note="연금저축 600만 + IRP = 900만원 한도" />
