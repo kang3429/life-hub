@@ -344,15 +344,16 @@ function pensionCreditBase(input: YearEndTaxInput): { base: number; rate: number
 }
 
 function medicalCredit(input: YearEndTaxInput): { credit: number; base: number; threshold: number } {
-  const generalCapped = Math.min(clampPositive(input.medicalGeneral), 7_000_000);
+  const general = clampPositive(input.medicalGeneral);
   const unlimited = clampPositive(input.medicalUnlimited);
   const infertility = clampPositive(input.medicalInfertility);
   const premature = clampPositive(input.medicalPremature);
   const threshold = input.grossSalary * 0.03;
 
+  // 제59조의4 제2항 제1호: 일반 의료비에서 총급여 3%를 뺀 금액에 연 700만원 한도를 적용한다(한도는 문턱 차감 뒤에 적용).
   let remaining = threshold;
-  const generalExcess = Math.max(0, generalCapped - remaining);
-  remaining = Math.max(0, remaining - generalCapped);
+  const generalExcess = Math.min(Math.max(0, general - remaining), 7_000_000);
+  remaining = Math.max(0, remaining - general);
   const unlimitedExcess = Math.max(0, unlimited - remaining);
   remaining = Math.max(0, remaining - unlimited);
   const infertilityExcess = Math.max(0, infertility - remaining);
