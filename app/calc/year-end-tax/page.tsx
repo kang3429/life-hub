@@ -4,7 +4,8 @@ import AdSlot from "@/components/AdSlot";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import YearEndTaxCalculator from "@/components/YearEndTaxCalculator";
 import { absoluteUrl, site } from "@/lib/site";
-import { getLatestPosts } from "@/lib/posts";
+import { getPostsBySlugs } from "@/lib/posts";
+import { getCalculator } from "@/lib/calculators";
 import { PostCard } from "@/components/Cards";
 
 const TITLE = "연말정산 환급액 계산기";
@@ -54,7 +55,7 @@ const faqs = [
 ];
 
 export default function YearEndTaxPage() {
-  const posts = getLatestPosts(3);
+  const posts = getPostsBySlugs(getCalculator("year-end-tax")?.relatedPosts ?? []);
   const jsonLd = [
     {
       "@context": "https://schema.org",

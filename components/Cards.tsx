@@ -4,22 +4,18 @@ import type { PostMeta } from "@/lib/posts";
 import { formatDate } from "@/lib/posts";
 
 export function CalculatorCard({ calc }: { calc: CalculatorMeta }) {
-  const isLive = calc.status === "live";
-  const body = (
-    <>
+  return (
+    <Link
+      href={calc.href}
+      className="group rounded-2xl border border-ink-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+    >
       <div className="flex items-start justify-between gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl">
           {calc.emoji}
         </span>
-        {isLive ? (
-          <span className="rounded-full bg-brand-600/10 px-2.5 py-1 text-[11px] font-bold text-brand-700">
-            바로 계산
-          </span>
-        ) : (
-          <span className="rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-semibold text-ink-500">
-            준비 중
-          </span>
-        )}
+        <span className="rounded-full bg-brand-600/10 px-2.5 py-1 text-[11px] font-bold text-brand-700">
+          바로 계산
+        </span>
       </div>
       <h3 className="mt-4 text-base font-bold leading-snug text-ink-900">{calc.title}</h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-500">{calc.description}</p>
@@ -30,23 +26,6 @@ export function CalculatorCard({ calc }: { calc: CalculatorMeta }) {
           </span>
         ))}
       </div>
-    </>
-  );
-
-  if (!isLive) {
-    return (
-      <div className="cursor-default rounded-2xl border border-ink-200/80 bg-white/70 p-5 opacity-90">
-        {body}
-      </div>
-    );
-  }
-
-  return (
-    <Link
-      href={calc.href}
-      className="group rounded-2xl border border-ink-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
-    >
-      {body}
       <p className="mt-4 text-sm font-bold text-brand-700 group-hover:underline group-hover:underline-offset-4">
         계산하러 가기 →
       </p>

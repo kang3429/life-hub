@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import { CalculatorCard, PostCard } from "@/components/Cards";
 import { calculators, getCalculator } from "@/lib/calculators";
-import { getLatestPosts } from "@/lib/posts";
+import { getAllPosts, getLatestPosts, getPostsByCategory } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const featured = getCalculator("k-pass");
-  const others = calculators.filter((c) => c.slug !== "k-pass");
   const posts = getLatestPosts(4);
+  const postCount = getAllPosts().length;
+  const categories = getPostsByCategory();
 
   return (
     <div>
@@ -28,7 +29,7 @@ export default function HomePage() {
           <br className="sm:hidden" /> 1분이면 끝납니다
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-700 sm:text-base">
-          복잡한 정부 혜택과 보험·세금 규정을 공개된 기준 그대로 계산해 드립니다.
+          복잡한 정부 혜택과 세금·건강보험료 규정을 공개된 기준 그대로 계산해 드립니다.
           숫자만 넣으면 <strong className="font-semibold text-ink-900">얼마를 돌려받는지</strong> 바로 보여 드려요.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -52,7 +53,7 @@ export default function HomePage() {
           </div>
           <div>
             <dt className="text-[11px] font-semibold text-ink-500">정보글</dt>
-            <dd className="mt-0.5 text-lg font-extrabold text-ink-900">{posts.length > 0 ? `${posts.length}+` : "0"}편</dd>
+            <dd className="mt-0.5 text-lg font-extrabold text-ink-900">{postCount}편</dd>
           </div>
           <div>
             <dt className="text-[11px] font-semibold text-ink-500">회원가입</dt>
@@ -104,10 +105,19 @@ export default function HomePage() {
 
       {/* 계산기 목록 */}
       <section className="mt-12">
-        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">계산기 · 웹툴</h2>
-        <p className="mt-1 text-sm text-ink-500">매달 순차적으로 추가되고 있어요. 필요한 계산기가 있으면 알려 주세요.</p>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-ink-900">계산기 {calculators.length}종</h2>
+            <p className="mt-1 text-sm text-ink-500">
+              숫자만 넣으면 브라우저 안에서 바로 계산됩니다. 필요한 계산기가 있으면 알려 주세요.
+            </p>
+          </div>
+          <Link href="/calc" className="shrink-0 text-sm font-bold text-brand-700 hover:underline hover:underline-offset-4">
+            전체 보기 →
+          </Link>
+        </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((calc) => (
+          {calculators.map((calc) => (
             <CalculatorCard key={calc.slug} calc={calc} />
           ))}
         </div>
@@ -126,7 +136,18 @@ export default function HomePage() {
             전체 보기 →
           </Link>
         </div>
-        <div className="mt-5 grid gap-3">
+        <div className="mt-4 flex flex-wrap gap-2">
+          {categories.map(({ category, posts: categoryPosts }) => (
+            <Link
+              key={category.key}
+              href={`/posts#${category.key}`}
+              className="rounded-full border border-ink-200 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
+            >
+              {category.label} {categoryPosts.length}
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-3">
           {posts.length > 0 ? (
             posts.map((post) => <PostCard key={post.slug} post={post} />)
           ) : (

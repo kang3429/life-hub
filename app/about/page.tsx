@@ -41,6 +41,31 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-8">
+        <h2 className="text-lg font-extrabold text-ink-900">사이트 구성</h2>
+        <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
+          계산기와 정보글로 이루어져 있습니다. 계산기에서 내 숫자를 넣어 결과를 보고, 그 결과에 걸리는 조건과 예외는
+          같은 주제의 정보글에서 확인하는 순서를 권합니다.
+        </p>
+        <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-ink-700">
+          <li>
+            ·{" "}
+            <Link href="/calc" className="font-semibold text-brand-700 hover:underline">
+              계산기 3종
+            </Link>
+            : K-패스 환급액, 연말정산 환급액, 연금저축·IRP 세액공제
+          </li>
+          <li>
+            ·{" "}
+            <Link href="/posts" className="font-semibold text-brand-700 hover:underline">
+              정보글
+            </Link>
+            : 세금·연말정산, 연금·노후, 지원금·혜택, 생활비·건강 네 주제로 나누어 정리
+          </li>
+          <li>· 회원가입과 댓글 기능을 두지 않고, 계산에 입력한 값은 서버에 저장하지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section className="mt-8">
         <h2 className="text-lg font-extrabold text-ink-900">광고와 제휴</h2>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
           {site.name}는 Google AdSense를 통해 광고를 게재합니다. 광고 수익은 서버 운영과 자료 갱신에 사용됩니다. 일부
@@ -69,7 +94,7 @@ export default function AboutPage() {
         <Link href="/privacy" className="font-semibold text-brand-700 hover:underline">
           개인정보처리방침
         </Link>
-        에서 확인하실 수 있습니다.
+        에서 확인하실 수 있습니다. 페이지 기준일: 2026년 12월 5일.
       </p>
     </div>
   );

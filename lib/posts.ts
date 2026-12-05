@@ -56,6 +56,97 @@ export function getLatestPosts(limit = 5): PostMeta[] {
   return getAllPosts().slice(0, limit);
 }
 
+/** slug로 지정한 글들을 지정한 순서대로 반환합니다(없는 slug는 건너뜀). */
+export function getPostsBySlugs(slugs: string[]): PostMeta[] {
+  const all = new Map(getAllPosts().map((post) => [post.slug, post]));
+  return slugs.map((slug) => all.get(slug)).filter((post): post is PostMeta => Boolean(post));
+}
+
+export type PostCategory = {
+  key: string;
+  label: string;
+  description: string;
+};
+
+/** 정보글 목록·주제 안내가 함께 쓰는 카테고리 정의입니다. */
+export const postCategories: PostCategory[] = [
+  {
+    key: "tax",
+    label: "세금·연말정산",
+    description: "신용카드·의료비·월세 공제부터 경정청구까지, 1~2월 연말정산에 바로 쓰는 세금 정리",
+  },
+  {
+    key: "pension",
+    label: "연금·노후",
+    description: "국민연금·기초연금, 연금저축·IRP·ISA, 퇴직금까지 노후 자금과 절세",
+  },
+  {
+    key: "benefit",
+    label: "지원금·혜택",
+    description: "K-패스·다자녀·근로장려금·실업급여처럼 신청해야 받는 정부 지원과 환급",
+  },
+  {
+    key: "living",
+    label: "생활비·건강",
+    description: "건강보험료·건강검진처럼 매달·매년 나가는 생활 비용과 건강 관리",
+  },
+  {
+    key: "notice",
+    label: "사이트 안내",
+    description: "계산허브의 운영 원칙과 새로 추가된 계산기 소식",
+  },
+];
+
+/** 카테고리가 명시된 글. 새 글이 규칙에 걸리지 않으면 태그로 추정합니다. */
+const slugCategory: Record<string, string> = {
+  "credit-card-deduction-2026": "tax",
+  "dependent-deduction-2026": "tax",
+  "donation-tax-credit-2026": "tax",
+  "education-expense-tax-credit-2026": "tax",
+  "housing-cost-deduction-2026": "tax",
+  "medical-expense-tax-credit-2026": "tax",
+  "tax-correction-claim-2026": "tax",
+  "national-pension-2026": "pension",
+  "basic-pension-2026": "pension",
+  "pension-savings-irp-tax-credit-2026": "pension",
+  "isa-account-guide-2026": "pension",
+  "severance-pay-tax-irp-2026": "pension",
+  "k-pass-2026-guide": "benefit",
+  "multi-child-benefits-2026": "benefit",
+  "earned-income-tax-credit-2026": "benefit",
+  "unemployment-benefit-2026-2027": "benefit",
+  "health-checkup-2026": "living",
+  "health-insurance-premium-2026": "living",
+  "start-here": "notice",
+};
+
+const categoryRules: { key: string; pattern: RegExp }[] = [
+  { key: "notice", pattern: /공지|사이트 소개/ },
+  { key: "pension", pattern: /연금|IRP|ISA|퇴직/ },
+  { key: "tax", pattern: /연말정산|소득공제|세액공제|부양가족|경정청구|기부금|신용카드/ },
+  { key: "benefit", pattern: /K-패스|다자녀|근로장려금|자녀장려금|실업급여|지원금|수당/ },
+  { key: "living", pattern: /건강보험|건강검진|보험료|요금|공과금/ },
+];
+
+/** 글의 카테고리 key를 반환합니다. */
+export function categoryKeyOf(post: PostMeta): string {
+  const fixed = slugCategory[post.slug];
+  if (fixed) return fixed;
+  const haystack = [post.title, ...post.tags].join(" ");
+  return categoryRules.find((rule) => rule.pattern.test(haystack))?.key ?? "living";
+}
+
+/** 카테고리별로 묶인 글 목록(글이 없는 카테고리는 제외). */
+export function getPostsByCategory(): { category: PostCategory; posts: PostMeta[] }[] {
+  const all = getAllPosts();
+  return postCategories
+    .map((category) => ({
+      category,
+      posts: all.filter((post) => categoryKeyOf(post) === category.key),
+    }))
+    .filter((group) => group.posts.length > 0);
+}
+
 /** 한 글의 메타데이터와 렌더링된 HTML을 반환합니다. */
 export async function getPost(slug: string): Promise<Post | null> {
   const file = listFiles().find((f) => f.replace(/\.mdx?$/, "") === slug);

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import CopyLinkButton from "@/components/CopyLinkButton";
-import { getPost, getAllPosts, formatDate } from "@/lib/posts";
+import { getPost, getAllPosts, formatDate, categoryKeyOf, postCategories } from "@/lib/posts";
 import { absoluteUrl, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -37,6 +37,8 @@ export default async function PostPage({ params }: Params) {
   const post = await getPost(slug);
   if (!post) notFound();
 
+  const category = postCategories.find((item) => item.key === categoryKeyOf(post));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -62,6 +64,14 @@ export default async function PostPage({ params }: Params) {
         <Link href="/posts" className="hover:text-brand-700">
           정보글
         </Link>
+        {category && (
+          <>
+            <span className="mx-1.5">/</span>
+            <a href={`/posts#${category.key}`} className="hover:text-brand-700">
+              {category.label}
+            </a>
+          </>
+        )}
       </nav>
 
       <header className="mt-3 border-b border-ink-200 pb-6">

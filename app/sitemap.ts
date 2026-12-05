@@ -14,14 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.siteUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const calcRoutes: MetadataRoute.Sitemap = calculators
-    .filter((calc) => calc.status === "live")
-    .map((calc) => ({
-      url: `${site.siteUrl}${calc.href}`,
-      lastModified: new Date(calc.updated),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    }));
+  const calcRoutes: MetadataRoute.Sitemap = calculators.map((calc) => ({
+    url: `${site.siteUrl}${calc.href}`,
+    lastModified: new Date(calc.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
 
   const postRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${site.siteUrl}/posts/${post.slug}`,

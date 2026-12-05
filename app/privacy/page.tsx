@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const updated = "2026-12-01";
+const updated = "2026-12-05";
 
 export default function PrivacyPage() {
   return (
@@ -80,7 +80,19 @@ export default function PrivacyPage() {
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
         </p>
 
-        <h2>7. 방침의 변경</h2>
+        <h2>7. 아동의 개인정보</h2>
+        <p>
+          사이트는 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 아동이
+          문의 메일을 보낸 사실을 확인하면 해당 정보를 지체 없이 파기합니다.
+        </p>
+
+        <h2>8. 외부 링크</h2>
+        <p>
+          사이트는 소관 기관·공공기관의 공식 자료로 연결되는 외부 링크를 제공합니다. 외부 사이트에서의 개인정보 처리는
+          해당 사이트의 방침을 따르며, 사이트는 그 내용에 대해 책임지지 않습니다.
+        </p>
+
+        <h2>9. 방침의 변경</h2>
         <p>
           본 방침이 변경되는 경우 사이트 공지 또는 본 페이지를 통해 안내하며, 변경된 방침은 게시한 날부터 적용됩니다.
         </p>

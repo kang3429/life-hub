@@ -9,7 +9,8 @@ export default function SiteFooter() {
           <div className="max-w-md">
             <p className="text-base font-extrabold text-ink-900">{site.name}</p>
             <p className="mt-2 text-sm leading-relaxed text-ink-500">
-              {site.description}
+              정부 혜택·세금·생활비를 숫자로 확인하는 계산기와 정보글을 운영합니다. 계산 기준과 운영 원칙은 사이트
+              소개에 정리해 두었습니다.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink-500">

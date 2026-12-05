@@ -4,7 +4,8 @@ import AdSlot from "@/components/AdSlot";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import PensionCreditCalculator from "@/components/PensionCreditCalculator";
 import { absoluteUrl, site } from "@/lib/site";
-import { getLatestPosts } from "@/lib/posts";
+import { getPostsBySlugs } from "@/lib/posts";
+import { getCalculator } from "@/lib/calculators";
 import { PostCard } from "@/components/Cards";
 
 const TITLE = "연금저축·IRP 세액공제 계산기";
@@ -50,7 +51,7 @@ const faqs = [
 ];
 
 export default function PensionCreditPage() {
-  const posts = getLatestPosts(3);
+  const posts = getPostsBySlugs(getCalculator("pension-credit")?.relatedPosts ?? []);
   const jsonLd = [
     {
       "@context": "https://schema.org",

@@ -4,7 +4,8 @@ import AdSlot from "@/components/AdSlot";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import KPassCalculator from "@/components/KPassCalculator";
 import { absoluteUrl, site } from "@/lib/site";
-import { getLatestPosts } from "@/lib/posts";
+import { getPostsBySlugs } from "@/lib/posts";
+import { getCalculator } from "@/lib/calculators";
 import { PostCard } from "@/components/Cards";
 
 const TITLE = "K-패스(모두의 카드) 월 환급액 계산기";
@@ -42,7 +43,7 @@ const faqs = [
 ];
 
 export default function KPassPage() {
-  const posts = getLatestPosts(3);
+  const posts = getPostsBySlugs(getCalculator("k-pass")?.relatedPosts ?? []);
   const jsonLd = [
     {
       "@context": "https://schema.org",
