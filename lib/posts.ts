@@ -114,6 +114,7 @@ const slugCategory: Record<string, string> = {
   "k-pass-2026-guide": "benefit",
   "multi-child-benefits-2026": "benefit",
   "earned-income-tax-credit-2026": "benefit",
+  "hometown-love-donation-2026": "benefit",
   "unemployment-benefit-2026-2027": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
