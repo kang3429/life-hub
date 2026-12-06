@@ -118,6 +118,7 @@ const slugCategory: Record<string, string> = {
   "unemployment-benefit-2026-2027": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
+  "indemnity-health-insurance-2026": "living",
   "start-here": "notice",
 };
 
