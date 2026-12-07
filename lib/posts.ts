@@ -117,6 +117,7 @@ const slugCategory: Record<string, string> = {
   "hometown-love-donation-2026": "benefit",
   "unemployment-benefit-2026-2027": "benefit",
   "parental-leave-benefit-2026": "benefit",
+  "housing-benefit-youth-rent-2026": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
   "indemnity-health-insurance-2026": "living",
