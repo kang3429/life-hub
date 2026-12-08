@@ -120,6 +120,7 @@ const slugCategory: Record<string, string> = {
   "childcare-allowance-parental-benefit-2026": "benefit",
   "housing-benefit-youth-rent-2026": "benefit",
   "medical-out-of-pocket-cap-2026": "benefit",
+  "youth-savings-matching-accounts-2026": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
   "indemnity-health-insurance-2026": "living",
