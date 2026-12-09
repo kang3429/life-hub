@@ -122,6 +122,7 @@ const slugCategory: Record<string, string> = {
   "medical-out-of-pocket-cap-2026": "benefit",
   "youth-savings-matching-accounts-2026": "benefit",
   "basic-livelihood-security-2026": "benefit",
+  "energy-voucher-heating-support-2026": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
   "indemnity-health-insurance-2026": "living",
