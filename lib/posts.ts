@@ -107,6 +107,7 @@ const slugCategory: Record<string, string> = {
   "medical-expense-tax-credit-2026": "tax",
   "tax-correction-claim-2026": "tax",
   "gift-tax-exemption-2026": "tax",
+  "capital-gains-tax-one-home-2026": "tax",
   "national-pension-2026": "pension",
   "basic-pension-2026": "pension",
   "pension-savings-irp-tax-credit-2026": "pension",
