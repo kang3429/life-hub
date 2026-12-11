@@ -109,6 +109,7 @@ const slugCategory: Record<string, string> = {
   "gift-tax-exemption-2026": "tax",
   "capital-gains-tax-one-home-2026": "tax",
   "inheritance-tax-exemption-2026": "tax",
+  "acquisition-tax-first-home-2026": "tax",
   "national-pension-2026": "pension",
   "basic-pension-2026": "pension",
   "pension-savings-irp-tax-credit-2026": "pension",
