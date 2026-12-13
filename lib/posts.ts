@@ -124,6 +124,7 @@ const slugCategory: Record<string, string> = {
   "parental-leave-benefit-2026": "benefit",
   "childcare-allowance-parental-benefit-2026": "benefit",
   "maternity-paternity-leave-2026": "benefit",
+  "newborn-special-loan-2026": "benefit",
   "housing-benefit-youth-rent-2026": "benefit",
   "medical-out-of-pocket-cap-2026": "benefit",
   "youth-savings-matching-accounts-2026": "benefit",
