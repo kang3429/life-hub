@@ -131,6 +131,7 @@ const slugCategory: Record<string, string> = {
   "energy-voucher-heating-support-2026": "benefit",
   "health-checkup-2026": "living",
   "health-insurance-premium-2026": "living",
+  "minimum-wage-four-insurances-2027": "living",
   "indemnity-health-insurance-2026": "living",
   "start-here": "notice",
 };
