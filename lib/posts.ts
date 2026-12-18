@@ -134,6 +134,7 @@ const slugCategory: Record<string, string> = {
   "health-insurance-premium-2026": "living",
   "minimum-wage-four-insurances-2027": "living",
   "indemnity-health-insurance-2026": "living",
+  "jeonse-loan-guarantee-ratio-2027": "living",
   "start-here": "notice",
 };
 
