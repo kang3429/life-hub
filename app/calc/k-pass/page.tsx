@@ -10,7 +10,7 @@ import { PostCard } from "@/components/Cards";
 
 const TITLE = "K-패스(모두의 카드) 월 환급액 계산기";
 const DESCRIPTION =
-  "2026년 기준 K-패스(모두의 카드) 환급액을 계산합니다. 일반 20%·청년 30%·2자녀 30%·3자녀 50%·저소득 53.3%에 시차 출퇴근 추가 환급, 일반형·플러스형 정액 환급까지 비교해 가장 유리한 금액을 보여 드립니다.";
+  "2026년 기준 K-패스(모두의카드) 환급액을 계산합니다. 일반·청소년 20%, 청년·어르신·2자녀 30%, 3자녀 이상 50%, 저소득 53.3%에 시차 출퇴근 추가 환급(2026년 12월 31일 이용분까지), 일반형·플러스형 정액 환급까지 비교해 가장 유리한 금액을 보여 드립니다.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +20,14 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
+  {
+    q: "시차 출퇴근 추가 환급은 언제까지인가요?",
+    a: "2026년 12월 31일 이용분까지 정률형 환급률에 30%포인트가 더해집니다. 2027년 운영 기간과 조건은 아직 공고 전입니다. 정액형이 더 큰 달에는 이 상향이 최종 환급액을 바꾸지 않습니다.",
+  },
+  {
+    q: "청소년도 모두의카드를 쓸 수 있나요?",
+    a: "네. 2026년 12월 1일부터 만 13세부터 18세 청소년도 이용할 수 있습니다. 정률형 20%, 정액형은 일반 국민과 같은 기준금액(수도권 일반형 6만 2,000원)이 적용되고, 선불·체크카드로만 발급됩니다.",
+  },
   {
     q: "월 15회를 못 채우면 환급이 아예 없나요?",
     a: "네. 매월 1일~말일 기준 15회 이상 이용해야 환급됩니다. 다만 가입한 첫 달은 15회 미만이어도 지급됩니다. 환승은 한 번의 통행으로 묶여 1회로 계산됩니다.",
@@ -98,7 +106,7 @@ export default function KPassPage() {
           <span className="rounded-full bg-brand-600/10 px-2.5 py-1 text-[11px] font-bold text-brand-700">
             교통비 환급
           </span>
-          <span className="text-[11px] font-medium text-ink-500">기준일 2026.11.27 · 매달 갱신</span>
+          <span className="text-[11px] font-medium text-ink-500">기준일 2026.12.20 · 매달 갱신</span>
           <CopyLinkButton className="ml-auto" />
         </div>
         <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-ink-900 sm:text-3xl">
@@ -132,6 +140,7 @@ export default function KPassPage() {
             <tbody className="divide-y divide-ink-100 bg-white">
               {[
                 ["일반", "20%", "50%"],
+                ["청소년(만 13~18세)", "20%", "50%"],
                 ["청년(만 19~34세)", "30%", "60%"],
                 ["어르신(만 65세 이상)", "30%", "60%"],
                 ["2자녀", "30%", "60%"],
@@ -148,8 +157,8 @@ export default function KPassPage() {
           </table>
         </div>
         <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
-          시차 출퇴근 시간은 승차 시각 기준 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00입니다. 2026년 말까지
-          한시 적용되며 연장 여부는 공지로 확인해야 합니다.
+          시차 출퇴근 시간은 승차 시각 기준 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00입니다. 2026년 12월 31일
+          이용분까지 적용되며, 2027년 조건은 공고 전입니다.
         </p>
       </section>
 
@@ -209,10 +218,11 @@ export default function KPassPage() {
       <section className="mt-10 rounded-2xl border border-ink-200/80 bg-white p-5">
         <h2 className="text-[14px] font-extrabold text-ink-900">출처와 기준</h2>
         <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-ink-500">
-          <li>· 모두의 카드(구 K-패스) 공식 안내 — 환급 기준·기준금액: korea-pass.kr</li>
+          <li>· 모두의카드(구 K-패스) 공식 안내 — 환급 기준·기준금액·적립 안내: korea-pass.kr</li>
           <li>· 한국교통안전공단 모빌리티 정보서비스 — 대중교통비 환급 지원 사업 안내</li>
           <li>· 정부24 보조금24 — K-패스 지원 조건(2026.05.08 최종 수정)</li>
-          <li>· 기준일: 2026년 11월 27일. 제도 변경 시 이 페이지와 계산기를 함께 갱신합니다.</li>
+          <li>· 국토교통부 보도자료 — 시차시간 연장(2026.9.28), 청소년 유형 신설(2026.11.25), 2027년 예산(2026.12.3)</li>
+          <li>· 기준일: 2026년 12월 20일. 제도 변경 시 이 페이지와 계산기를 함께 갱신합니다.</li>
         </ul>
         <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[12px] leading-relaxed text-ink-700">
           이 계산기는 참고용입니다. 실제 환급액은 이용 내역 검증과 지자체 추가 혜택, 카드사 처리 결과에 따라 달라질 수
