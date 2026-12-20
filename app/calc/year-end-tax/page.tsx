@@ -449,6 +449,12 @@ export default function YearEndTaxPage() {
           이 계산기는 참고용입니다. 실제 환급·추가 납부액은 회사가 처리하는 연말정산, 홈택스 간소화 자료, 세액감면
           적용 여부에 따라 달라질 수 있으며 세무 상담을 대신하지 않습니다.
         </p>
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+          작성: {site.author} · 검수: 1차 출처 대조·파이썬 검산·단위 테스트 ·{" "}
+          <Link href="/about#verification" className="font-semibold text-brand-700 hover:underline">
+            작성·검수 기준
+          </Link>
+        </p>
       </section>
 
       {posts.length > 0 && (

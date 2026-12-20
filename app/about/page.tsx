@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "사이트 소개",
-  description: "이 사이트가 무엇을 계산하고 어떻게 검증하는지, 광고와 제휴 운영 원칙을 안내합니다.",
+  description: "계산허브 운영자 소개와 1차 출처 대조·계산식 독립 검산 등 작성·검수 기준, 광고와 제휴 운영 원칙을 안내합니다.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,6 +17,19 @@ export default function AboutPage() {
         숫자로 확인할 수 있게 만든 사이트입니다. 기사나 블로그를 읽고 계산기를 따로 찾아 헤매지 않도록, 정보와 계산을 한
         페이지에 두는 것을 원칙으로 합니다.
       </p>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-extrabold text-ink-900">운영자 소개</h2>
+        <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
+          {site.name}는 제조·자동화 설계 분야에서 일하는 40대 직장인이 개인적으로 운영합니다. 정부 혜택과 세금·보험
+          제도를 직접 확인하다가 헷갈리는 부분을 숫자로 따져 보려고 계산기를 만들기 시작했습니다. 관계 법령·고시·공식 안내
+          원문을 먼저 읽고, 계산식과 예시는 파이썬 검산과 단위 테스트로 다시 확인해 올립니다. 작성과 검수 방식은 아래{" "}
+          <a href="#verification" className="font-semibold text-brand-700 hover:underline">
+            작성·검수 기준
+          </a>
+          에 정리해 두었습니다.
+        </p>
+      </section>
 
       <section className="mt-8">
         <h2 className="text-lg font-extrabold text-ink-900">이렇게 만듭니다</h2>
@@ -78,6 +91,37 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section id="verification" className="mt-8 scroll-mt-24">
+        <h2 className="text-lg font-extrabold text-ink-900">작성·검수 기준</h2>
+        <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
+          모든 글과 계산기는 아래 네 가지 기준으로 확인해 올립니다.
+        </p>
+        <ol className="mt-3 space-y-3 text-[14px] leading-relaxed text-ink-700">
+          <li>
+            <strong className="font-bold text-ink-900">1. 1차 출처 원문 대조.</strong> 국가법령정보센터의 법령·시행령·고시
+            원문과 국세청·고용노동부·국토교통부 등 소관 부처의 보도자료·공식 안내, 공공기관 누리집을 기준으로 확인합니다.
+            언론 보도는 1차 자료가 없을 때 보조 자료로만 쓰고, 그 경우 본문에 보도 기준임을 밝힙니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">2. 계산식·시나리오 독립 검산.</strong> 계산기에 구현한 식은
+            조문의 산식을 그대로 옮기고, 별도의 파이썬 스크립트로 같은 입력을 다시 계산해 결과를 교차 검산합니다. 대표
+            시나리오는 단위 테스트로 자동 검증합니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">3. 확정과 미확정 구분.</strong> 시행 중인 법령과 입법예고·국회
+            심의 중인 개정안, 보도로만 알려진 내용을 구분해 표시합니다. 확정된 기준과 가정을 함께 보여 드리고, 미확정
+            수치는 그렇다고 명시합니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">4. 오류 제보와 수정 이력 반영.</strong> 잘못된 내용이나 바뀐 제도는{" "}
+            <a href={`mailto:${site.contactEmail}`} className="font-semibold text-brand-700 hover:underline">
+              {site.contactEmail}
+            </a>
+            로 알려 주시면 1차 출처를 다시 확인한 뒤 글·계산기에 반영하고 최종 수정일에 남깁니다.
+          </li>
+        </ol>
+      </section>
+
       <section className="mt-8">
         <h2 className="text-lg font-extrabold text-ink-900">문의</h2>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
@@ -94,7 +138,7 @@ export default function AboutPage() {
         <Link href="/privacy" className="font-semibold text-brand-700 hover:underline">
           개인정보처리방침
         </Link>
-        에서 확인하실 수 있습니다. 페이지 기준일: 2026년 12월 5일.
+        에서 확인하실 수 있습니다. 페이지 기준일: 2026년 12월 20일.
       </p>
     </div>
   );

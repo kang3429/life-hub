@@ -55,7 +55,7 @@ export default async function PostPage({ params }: Params) {
     description: post.seoDescription ?? post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { "@type": "Organization", name: site.author },
+    author: { "@type": "Organization", name: site.author, url: absoluteUrl("/about") },
     publisher: { "@type": "Organization", name: site.name, url: site.siteUrl },
     mainEntityOfPage: absoluteUrl(`/posts/${post.slug}`),
     inLanguage: "ko",
@@ -96,9 +96,20 @@ export default async function PostPage({ params }: Params) {
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-500">{post.description}</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[12px] font-medium text-ink-500">
-            {site.author} · {formatDate(post.date)} 발행
-            {post.updated ? ` · ${formatDate(post.updated)} 업데이트` : ""}
+          <p className="text-[12px] font-medium leading-relaxed text-ink-500">
+            작성: <span className="font-semibold text-ink-700">{site.author}</span>
+            <span className="mx-1.5 text-ink-300">·</span>
+            최종 수정: {formatDate(post.updated ?? post.date)}
+            {post.updated && (
+              <>
+                <span className="mx-1.5 text-ink-300">·</span>
+                {formatDate(post.date)} 발행
+              </>
+            )}
+            <span className="mx-1.5 text-ink-300">·</span>
+            <Link href="/about#verification" className="font-semibold text-brand-700 hover:underline">
+              1차 출처·검수 기준
+            </Link>
           </p>
           <CopyLinkButton />
         </div>
@@ -115,7 +126,11 @@ export default async function PostPage({ params }: Params) {
         <p className="font-bold text-ink-900">이 글의 기준</p>
         <p className="mt-1.5">
           공개된 공식 자료를 기준으로 정리했지만, 제도는 예고 없이 바뀔 수 있습니다. 신청·지급 전에는 소관 기관의 최신
-          안내를 한 번 더 확인하세요. 수정이 필요한 내용은 문의로 알려 주시면 바로 반영합니다.
+          안내를 한 번 더 확인하세요. 수정이 필요한 내용은 문의로 알려 주시면 바로 반영합니다. 작성·검수 방식은{" "}
+          <Link href="/about#verification" className="font-semibold text-brand-700 hover:underline">
+            작성·검수 기준
+          </Link>
+          에 정리해 두었습니다.
         </p>
         <p className="mt-2 text-ink-500">
           문의:{" "}

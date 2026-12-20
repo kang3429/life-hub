@@ -351,6 +351,12 @@ export default function UnemploymentPage() {
           이 계산기는 참고용 모의 계산입니다. 최종 수급자격과 지급액은 이직확인서와 고용센터의 결정에 따르며, 신청 전 고용24
           모의계산이나 고용노동부 고객상담센터(1350)에서 한 번 더 확인하세요.
         </p>
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+          작성: {site.author} · 검수: 1차 출처 대조·파이썬 검산·단위 테스트 ·{" "}
+          <Link href="/about#verification" className="font-semibold text-brand-700 hover:underline">
+            작성·검수 기준
+          </Link>
+        </p>
       </section>
 
       {posts.length > 0 && (

@@ -327,6 +327,12 @@ export default function PensionCreditPage() {
           자료, 다른 소득·공제·감면에 따라 달라질 수 있습니다.
         </p>
         <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+          작성: {site.author} · 검수: 1차 출처 대조·파이썬 검산·단위 테스트 ·{" "}
+          <Link href="/about#verification" className="font-semibold text-brand-700 hover:underline">
+            작성·검수 기준
+          </Link>
+        </p>
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
           한도와 마감일, 해지 구조를 더 자세히 정리한 글:{" "}
           <Link
             href="/posts/pension-savings-irp-tax-credit-2026"
