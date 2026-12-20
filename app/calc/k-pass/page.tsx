@@ -198,6 +198,204 @@ export default function KPassPage() {
         </p>
       </section>
 
+      {/* 계산 예시 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">계산 예시 — 수도권 월 이용금액별 환급액</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-700">
+          시차 출퇴근 시간 승차분이 없고, 모든 통행이 3,000원 미만 결제이며, 월 15회 이상 이용한 경우입니다.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">① 일반 · 월 7만원</h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12px] sm:text-[13px]">
+                <caption className="sr-only">수도권 일반 월 7만원 K-패스 방식별 환급액 비교</caption>
+                <thead className="bg-ink-50 text-[11.5px] text-ink-700">
+                  <tr>
+                    <th scope="col" className="px-2.5 py-2.5 text-left font-bold sm:px-4">
+                      방식
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-left font-bold sm:px-4">
+                      계산
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-right font-bold sm:px-4">
+                      환급액
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["기본형 (정률 20%)", "70,000 × 20%", "14,000원"],
+                    ["일반형 (정액, 기준 62,000원)", "70,000 − 62,000", "8,000원"],
+                    ["플러스형 (정액, 기준 100,000원)", "70,000 − 100,000", "0원"],
+                  ].map(([method, formula, refund]) => (
+                    <tr key={method}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-900 sm:px-4">
+                        {method}
+                      </th>
+                      <td className="px-2.5 py-2 tabular-nums text-ink-700 sm:px-4">{formula}</td>
+                      <td className="px-2.5 py-2 text-right tabular-nums font-semibold text-ink-900 sm:px-4">
+                        {refund}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-brand-50/60">
+                    <th scope="row" className="px-2.5 py-2 text-left font-bold text-ink-900 sm:px-4">
+                      최종 적용
+                    </th>
+                    <td className="px-2.5 py-2 text-[11.5px] text-ink-500 sm:px-4">세 방식 중 가장 큰 금액</td>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      기본형 14,000원
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              월 7만원처럼 적게 쓰면 정액형 기준금액(62,000원)을 겨우 넘어 일반형 8,000원에 그치고, 기본형 14,000원이 더
+              큽니다.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">② 청년 · 2자녀 · 월 10만원 / 12만원</h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12px] sm:text-[13px]">
+                <caption className="sr-only">수도권 청년·2자녀 월 10만원·12만원 K-패스 방식별 환급액 비교</caption>
+                <thead className="bg-ink-50 text-[11.5px] text-ink-700">
+                  <tr>
+                    <th scope="col" className="px-2.5 py-2.5 text-left font-bold sm:px-4">
+                      방식
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-right font-bold sm:px-4">
+                      월 10만원
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-right font-bold sm:px-4">
+                      월 12만원
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["기본형 (30%)", "30,000원", "36,000원"],
+                    ["일반형 (정액, 기준 55,000원)", "45,000원", "65,000원"],
+                    ["플러스형 (정액, 기준 90,000원)", "10,000원", "30,000원"],
+                  ].map(([method, at100k, at120k]) => (
+                    <tr key={method}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-900 sm:px-4">
+                        {method}
+                      </th>
+                      <td className="px-2.5 py-2 text-right tabular-nums text-ink-700 sm:px-4">{at100k}</td>
+                      <td className="px-2.5 py-2 text-right tabular-nums text-ink-700 sm:px-4">{at120k}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-brand-50/60">
+                    <th scope="row" className="px-2.5 py-2 text-left font-bold text-ink-900 sm:px-4">
+                      최종 적용
+                    </th>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      일반형 45,000원
+                    </td>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      일반형 65,000원
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              청년(만 19~34세)과 2자녀는 환급률 30%와 수도권 정액형 기준금액(일반형 55,000원·플러스형 90,000원)이 같아
+              결과가 같습니다. 월 7만원이면 기본형 21,000원이 일반형 15,000원보다 크지만, 10만원부터는 일반형이 앞섭니다.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ③ 3자녀 이상 · 청소년(2026-12-01 신설) · 월 7만원
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[11.5px] sm:text-[13px]">
+                <caption className="sr-only">수도권 3자녀 이상·청소년 월 7만원 K-패스 환급액 비교</caption>
+                <thead className="bg-ink-50 text-[11px] text-ink-700 sm:text-[12px]">
+                  <tr>
+                    <th scope="col" className="px-2 py-2.5 text-left font-bold sm:px-4">
+                      유형
+                    </th>
+                    <th scope="col" className="px-2 py-2.5 text-right font-bold sm:px-4">
+                      기본형
+                    </th>
+                    <th scope="col" className="px-2 py-2.5 text-right font-bold sm:px-4">
+                      일반형
+                    </th>
+                    <th scope="col" className="px-2 py-2.5 text-right font-bold sm:px-4">
+                      최종 적용
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["3자녀 이상", "41,000원", "25,000원", "기본형 41,000원"],
+                    ["청소년", "20,000원", "8,000원", "기본형 20,000원"],
+                  ].map(([type, basic, regular, applied]) => (
+                    <tr key={type}>
+                      <th scope="row" className="px-2 py-2 text-left font-semibold text-ink-900 sm:px-4">
+                        {type}
+                      </th>
+                      <td className="px-2 py-2 text-right tabular-nums text-ink-700 sm:px-4">{basic}</td>
+                      <td className="px-2 py-2 text-right tabular-nums text-ink-700 sm:px-4">{regular}</td>
+                      <td className="px-2 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                        {applied}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              월 7만원 중 2만원을 시차 출퇴근 시간에 승차한 경우입니다. 3자녀 이상(50%, 시차 80%)은 50,000 × 50% + 20,000
+              × 80% = 41,000원(시차 미적용 35,000원), 청소년(20%, 시차 50%)은 50,000 × 20% + 20,000 × 50% = 20,000원(시차
+              미적용 14,000원)입니다.
+            </p>
+            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
+              <strong className="font-bold">시차 출퇴근 추가 환급(+30%p)은 2026년 12월 31일 이용분까지</strong>입니다.
+              2027년 운영 기간과 조건은 아직 공고 전이며, 정액형이 더 큰 달에는 이 상향이 최종 환급액을 바꾸지 않습니다.
+            </p>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              청소년(만 13~18세)은 2026년 12월 1일부터 모두의카드를 이용할 수 있고, 정률 20%와 정액형 기준금액은 일반과
+              같습니다. 선불·체크카드로만 발급됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 헷갈리기 쉬운 포인트 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">헷갈리기 쉬운 포인트</h2>
+        <ul className="mt-4 space-y-3 rounded-2xl border border-ink-200/80 bg-white p-5 text-[13px] leading-relaxed text-ink-700">
+          <li>
+            <strong className="font-bold text-ink-900">월 15회 미만이면 환급액은 0원입니다(가입 첫 달만 예외).</strong> 월
+            7만원을 14회 이용하면 계산상 기본형 14,000원이어도 지급되지 않습니다. 가입한 첫 달은 15회 미만이어도 지급되고,
+            환승은 한 번의 통행으로 묶어 1회로 셉니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">3,000원 이상 결제분은 일반형에서 빠지고 플러스형에 들어갑니다.</strong>{" "}
+            수도권 일반 월 14만원 중 8만원이 광역버스·GTX처럼 3,000원 이상 결제라면 기본형 28,000원, 일반형 0원(60,000 −
+            62,000), 플러스형 40,000원(140,000 − 100,000)으로 플러스형 40,000원이 적용됩니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">월 60회 상한은 없습니다.</strong> 2026년 모두의 카드 기준으로 월 최대
+            이용 횟수 제한이 없습니다. 60회 제한이 적힌 자료는 과거 기준이니 계산에 적용하지 않아도 됩니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">세 방식은 고르는 것이 아니라 매달 자동으로 비교됩니다.</strong> 정액형
+            기준금액은 지역·유형군별로 다릅니다(수도권 일반형·플러스형: 일반 62,000·100,000원, 청년·2자녀 55,000·90,000원,
+            3자녀 이상 45,000·80,000원). 교통비가 적은 달은 기본형, 많으면 정액형이 적용되고, 시차 출퇴근 상향은 정액형이 더
+            큰 달의 최종 환급액을 바꾸지 않습니다.
+          </li>
+        </ul>
+      </section>
+
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="text-xl font-extrabold tracking-tight text-ink-900">자주 묻는 질문</h2>

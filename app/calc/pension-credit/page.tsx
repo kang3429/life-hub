@@ -295,6 +295,165 @@ export default function PensionCreditPage() {
         </div>
       </section>
 
+      {/* 계산 예시 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">계산 예시 — 납입 조합과 소득 구간별 환급액</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-700">
+          결정세액이 충분하고 ISA 만기 전환금이 없다고 본 경우이며, 지방소득세 10%를 포함한 금액입니다.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ① 총급여 5,500만원 이하 · 연금저축 600만원 + IRP 300만원
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12.5px] sm:text-[13px]">
+                <caption className="sr-only">총급여 5,500만원 이하 연금저축 600만원·IRP 300만원 세액공제 예시</caption>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["총급여", "5,500만원 (공제율 15%, 지방세 포함 16.5%)"],
+                    ["연금저축 납입", "600만원 → 600만원 인정"],
+                    ["IRP 납입", "300만원 → 300만원 인정"],
+                    ["공제 대상 합계", "900만원"],
+                    ["소득세 세액공제 (15%)", "1,350,000원"],
+                    ["지방소득세 (10%)", "135,000원"],
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-700 sm:px-4">
+                        {label}
+                      </th>
+                      <td className="px-2.5 py-2 text-right tabular-nums font-bold text-ink-900 sm:px-4">{value}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-brand-50/60">
+                    <th scope="row" className="px-2.5 py-2 text-left font-bold text-ink-900 sm:px-4">
+                      최종 환급액 (지방세 포함)
+                    </th>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      1,485,000원
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ② 총급여 5,500만원 초과 · 연금저축 700만원 + IRP 200만원(실수 시나리오)
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12.5px] sm:text-[13px]">
+                <caption className="sr-only">총급여 5,500만원 초과 연금저축 700만원·IRP 200만원 세액공제 예시</caption>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["총급여", "6,000만원 (공제율 12%, 지방세 포함 13.2%)"],
+                    ["연금저축 납입", "700만원 중 600만원만 인정, 100만원 제외"],
+                    ["IRP 납입", "200만원 → 200만원 인정"],
+                    ["공제 대상 합계", "800만원"],
+                    ["소득세 세액공제 (12%)", "960,000원"],
+                    ["지방소득세 (10%)", "96,000원"],
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-700 sm:px-4">
+                        {label}
+                      </th>
+                      <td className="px-2.5 py-2 text-right tabular-nums font-bold text-ink-900 sm:px-4">{value}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-brand-50/60">
+                    <th scope="row" className="px-2.5 py-2 text-left font-bold text-ink-900 sm:px-4">
+                      최종 환급액 (지방세 포함)
+                    </th>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      1,056,000원
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              같은 900만원을 연금저축 600만원 + IRP 300만원으로 넣었다면 900만원 모두 인정되어 1,188,000원(소득세
+              1,080,000원 + 지방소득세 108,000원)을 돌려받습니다. 연금저축 600만원 한도를 100만원 넘긴 탓에 132,000원을
+              놓친 셈입니다.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ③ 결정세액이 환급 예상액보다 작은 경우 — 결정세액 100만원
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12.5px] sm:text-[13px]">
+                <caption className="sr-only">결정세액 100만원일 때 연금저축·IRP 900만원 세액공제 예시</caption>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["총급여 · 납입", "5,500만원 이하 · 연금저축 600만원 + IRP 300만원"],
+                    ["이론 환급액 (지방세 포함)", "1,485,000원"],
+                    ["결정세액 (소득세)", "1,000,000원"],
+                    ["쓰지 못한 세액공제 (소득세)", "350,000원"],
+                    ["공제받지 못한 것으로 보는 납입액", "2,333,333원"],
+                    ["결정세액으로 효과가 남는 납입액", "6,666,666원 (100만 ÷ 15%)"],
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-700 sm:px-4">
+                        {label}
+                      </th>
+                      <td className="px-2.5 py-2 text-right tabular-nums font-bold text-ink-900 sm:px-4">{value}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-brand-50/60">
+                    <th scope="row" className="px-2.5 py-2 text-left font-bold text-ink-900 sm:px-4">
+                      실제 환급액 (지방세 포함)
+                    </th>
+                    <td className="px-2.5 py-2 text-right tabular-nums font-extrabold text-brand-700 sm:px-4">
+                      1,100,000원
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              결정세액(소득세) 100만원이 한도라서 900만원을 넣어도 소득세 100만원과 지방소득세 100,000원, 합계
+              1,100,000원만 돌려받습니다. 쓰지 못한 350,000원에 해당하는 2,333,333원은 소득세법 제61조 제3항에 따라
+              공제받지 않은 것으로 보아 나중에 세금 없이 꺼낼 수 있는 과세제외금액으로 남습니다. 결정세액이 0원이면 올해
+              환급은 0원이고 900만원 전액이 과세제외금액이 됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 헷갈리기 쉬운 포인트 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">헷갈리기 쉬운 포인트</h2>
+        <ul className="mt-4 space-y-3 rounded-2xl border border-ink-200/80 bg-white p-5 text-[13px] leading-relaxed text-ink-700">
+          <li>
+            <strong className="font-bold text-ink-900">600 + 900 = 1,500만원이 아닙니다.</strong> 연금저축은 600만원,
+            연금저축과 IRP·DC를 합해 900만원까지입니다. 연금저축에 900만원을 넣으면 600만원만 인정되어 15% 구간 환급액이
+            1,485,000원이 아니라 990,000원(495,000원 차이)이 됩니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">55세 전 중도해지는 16.5% 기타소득세로 역전됩니다.</strong> 12% 구간에서
+            900만원을 넣으면 환급은 1,188,000원이지만, 55세 전에 해지하면 세액공제받은 900만원에 기타소득세 16.5%인
+            1,485,000원이 붙어 원금에서 297,000원이 모자랍니다. 15% 구간은 환급 1,485,000원과 해지 세금 1,485,000원으로 받은
+            공제를 그대로 토해내는 셈입니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">
+              2027년 청년 퇴직연금 15% 개정안은 공포 전이고 이 계산기에 반영되지 않았습니다.
+            </strong>{" "}
+            2026년 12월 2일 국회 본회의를 통과해 2027년 1월 1일 이후 납입분부터 적용될 예정이지만, 2026년 귀속은 현행
+            15%·12%만 씁니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">결정세액이 모자라 잘린 금액도 사라지지 않습니다.</strong> 공제받지 않은
+            것으로 보아 과세제외금액으로 남지만, 올해 환급이 목적이라면 결정세액을 먼저 확인하는 편이 좋습니다. 지방소득세
+            10%는 소득세액에 별도로 붙습니다.
+          </li>
+        </ul>
+      </section>
+
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="text-xl font-extrabold tracking-tight text-ink-900">자주 묻는 질문</h2>

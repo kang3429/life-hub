@@ -315,6 +315,201 @@ export default function UnemploymentPage() {
         </p>
       </section>
 
+      {/* 계산 예시 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">계산 예시 — 이직일·근로시간·조기재취업</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-700">
+          이직일 기준 만 35세, 피보험기간 4년(소정급여일수 180일), 1일 소정근로시간 8시간인 경우입니다. 2026-12-31과
+          2027-01-01 모두 직전 3개월 역일수는 92일입니다.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">① 2026-12-31 이직 vs 2027-01-01 이직</h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[11px] sm:text-[13px]">
+                <caption className="sr-only">이직일과 월 평균임금에 따른 1일 지급액·180일 총액 비교(단위: 원)</caption>
+                <thead className="bg-ink-50 text-[10.5px] text-ink-700 sm:text-[12px]">
+                  <tr>
+                    <th scope="col" className="px-1.5 py-2.5 text-left font-bold sm:px-3">
+                      구분
+                    </th>
+                    <th scope="col" className="px-1.5 py-2.5 text-right font-bold sm:px-3">
+                      2026-12-31 이직
+                    </th>
+                    <th scope="col" className="px-1.5 py-2.5 text-right font-bold sm:px-3">
+                      2027-01-01 현행 시행령
+                    </th>
+                    <th scope="col" className="px-1.5 py-2.5 text-right font-bold text-amber-700 sm:px-3">
+                      2027-01-01 개정안 가정
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["1일 지급액 (월 300만원)", "66,048", "68,480", "68,480"],
+                    ["180일 총액 (월 300만원)", "11,888,640", "12,326,400", "12,326,400"],
+                    ["1일 지급액 (월 400만원)", "68,100", "68,480", "70,568"],
+                    ["180일 총액 (월 400만원)", "12,258,000", "12,326,400", "12,702,240"],
+                  ].map(([label, y2026, y2027now, y2027proposed], index) => (
+                    <tr key={label} className={index === 2 || index === 3 ? "bg-brand-50/40" : ""}>
+                      <th scope="row" className="px-1.5 py-2 text-left font-semibold text-ink-900 sm:px-3">
+                        {label}
+                      </th>
+                      <td className="px-1.5 py-2 text-right tabular-nums text-ink-700 sm:px-3">{y2026}</td>
+                      <td className="px-1.5 py-2 text-right tabular-nums font-semibold text-ink-900 sm:px-3">
+                        {y2027now}
+                      </td>
+                      <td className="px-1.5 py-2 text-right tabular-nums text-amber-800 sm:px-3">{y2027proposed}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-ink-500">
+              <li>
+                · 월 300만원(3개월 900만원)이면 기초일액 97,826원의 60%가 58,696원이라 어느 기준에서도 하한이 적용됩니다.
+                2026년 66,048원에서 2027년 68,480원으로 하루 2,432원, 180일이면 437,760원 늘어납니다.
+              </li>
+              <li>
+                · 월 400만원(3개월 1,200만원)이면 기초일액 130,435원입니다. 2026년에는 상한 113,500원 × 60% = 68,100원을
+                받지만, 2027년 현행 시행령은 상한 계산 68,100원이 새 하한 68,480원보다 낮아 고용보험법 제46조②에 따라
+                68,480원이 지급됩니다(하한 역전).
+              </li>
+              <li>
+                · 시행령 개정안이 공포되면 상한이 117,614원 × 60% = 70,568원으로 올라갑니다. 이 열은 2026-12-20 기준 공포
+                전인 일부개정령안(고용노동부 공고 제2026-446호) 산식을 적용한 가정값입니다.
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ② 단시간(6시간) 근로자 — 2027-01-01 이직 · 소정급여일수 180일
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[12px] sm:text-[13px]">
+                <caption className="sr-only">2027년 6시간 근로자 월 평균임금별 1일 지급액·180일 총액</caption>
+                <thead className="bg-ink-50 text-[11.5px] text-ink-700">
+                  <tr>
+                    <th scope="col" className="px-2.5 py-2.5 text-left font-bold sm:px-4">
+                      월 평균임금 (3개월)
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-right font-bold sm:px-4">
+                      1일 지급액
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 text-right font-bold sm:px-4">
+                      180일 총액
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["월 150만원 (450만원)", "51,360원 (하한)", "9,244,800원"],
+                    ["월 300만원 (900만원)", "58,696원 (60%)", "10,565,280원"],
+                  ].map(([wage, daily, total]) => (
+                    <tr key={wage}>
+                      <th scope="row" className="px-2.5 py-2 text-left font-semibold text-ink-900 sm:px-4">
+                        {wage}
+                      </th>
+                      <td className="px-2.5 py-2 text-right tabular-nums font-semibold text-ink-900 sm:px-4">
+                        {daily}
+                      </td>
+                      <td className="px-2.5 py-2 text-right tabular-nums text-brand-700 sm:px-4">{total}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              하한은 1일 소정근로시간에 비례해 2027년 6시간 51,360원(2026년 49,536원)이고, 상한은 근로시간과 관계없이 8시간과
+              같습니다. 60% 계산값이 하한을 넘으면 6시간 근로자도 60% 금액을 받습니다.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-ink-200/80 bg-white p-5">
+            <h3 className="text-[14px] font-extrabold text-ink-900">
+              ③ 조기재취업수당 — 2027-01-01 이직 · 8시간 · 1일 68,480원
+            </h3>
+            <div className="mt-3 overflow-hidden rounded-xl border border-ink-100">
+              <table className="w-full text-[11px] sm:text-[13px]">
+                <caption className="sr-only">소정급여일수 180일·1일 68,480원 기준 조기재취업수당 예시</caption>
+                <thead className="bg-ink-50 text-[10.5px] text-ink-700 sm:text-[12px]">
+                  <tr>
+                    <th scope="col" className="px-1.5 py-2.5 text-left font-bold sm:px-4">
+                      사례
+                    </th>
+                    <th scope="col" className="px-1.5 py-2.5 text-left font-bold sm:px-4">
+                      판정
+                    </th>
+                    <th scope="col" className="px-1.5 py-2.5 text-right font-bold sm:px-4">
+                      지급액
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {[
+                    ["80일 수령 후(100일 남음) · 월 280만원 재취업", "대상 (100일 ≥ 90일)", "3,424,000원"],
+                    ["80일 수령 후(100일 남음) · 월 300만원 재취업", "월 임금 300만원 이상 → 제외", "0원"],
+                    ["91일 수령 후(89일 남음) · 월 280만원 재취업", "90일 미만 → 대상 아님", "0원"],
+                  ].map(([example, verdict, amount], index) => (
+                    <tr key={example} className={index === 0 ? "bg-brand-50/60" : ""}>
+                      <th scope="row" className="px-1.5 py-2 text-left font-semibold text-ink-900 sm:px-4">
+                        {example}
+                      </th>
+                      <td className="px-1.5 py-2 text-ink-700 sm:px-4">{verdict}</td>
+                      <td
+                        className={`px-1.5 py-2 text-right tabular-nums sm:px-4 ${
+                          index === 0 ? "font-extrabold text-brand-700" : "text-ink-500"
+                        }`}
+                      >
+                        {amount}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-500">
+              지급액은 1일 구직급여 68,480원 × 남은 100일 × 1/2 = 3,424,000원입니다. 실업 신고일부터 14일이 지난 뒤
+              재취업하고, 재취업한 날의 전날 기준 소정급여일수의 1/2 이상이 남아야 하며, 청구는 재취업한 날부터 12개월이 지난
+              뒤에 합니다.
+            </p>
+            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
+              <strong className="font-bold">월 임금 300만원 이상 제외 기준은 2026년 11월 1일 시행</strong>입니다. 2026-11-01
+              이후 수급자격을 인정 신청한 사람이 월 임금 300만원 이상인 직장에 재취업하면 조기재취업수당에서 제외됩니다(고용노동부
+              고시 제2026-71호).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 헷갈리기 쉬운 포인트 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">헷갈리기 쉬운 포인트</h2>
+        <ul className="mt-4 space-y-3 rounded-2xl border border-ink-200/80 bg-white p-5 text-[13px] leading-relaxed text-ink-700">
+          <li>
+            <strong className="font-bold text-ink-900">기준은 퇴사일이 아니라 이직일입니다.</strong> 2026-12-31 이직과
+            2027-01-01 이직은 하루 차이지만 하한이 적용되는 경우 1일 66,048원에서 68,480원으로 하루 2,432원, 180일이면
+            437,760원 달라집니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">주 6일 지급은 아직 법률안입니다.</strong> 국회 심의 중인 고용보험법
+            개정안이라 계산에 넣지 않았고 현행 주 7일 기준입니다. 2028년 1월 1일 이후 이직자부터는 이직 전 1년 보수 기준으로
+            바뀝니다(법률 제21473호).
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">실업급여는 비과세 소득입니다.</strong> 원천징수도 없고 연말정산에도 적지
+            않습니다. 다만 실업 신고일부터 7일 대기기간은 지급되지 않습니다.
+          </li>
+          <li>
+            <strong className="font-bold text-ink-900">2027년 상한 70,568원은 확정 금액이 아닙니다.</strong> 2026-12-20 기준
+            시행령 개정안(공고 제2026-446호)은 공포 전이라, 현행 시행령을 적용한 68,480원과 개정안 가정값 70,568원을 나눠
+            봐야 합니다. 확정 금액은 공포된 시행령으로 확인하세요.
+          </li>
+        </ul>
+      </section>
+
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="text-xl font-extrabold tracking-tight text-ink-900">자주 묻는 질문</h2>
