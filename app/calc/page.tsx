@@ -7,7 +7,7 @@ import { calculators } from "@/lib/calculators";
 export const metadata: Metadata = {
   title: "계산기 · 웹툴 전체 보기",
   description:
-    "K-패스 환급액, 연말정산 환급액, 연금저축·IRP 세액공제까지 2026년 기준으로 바로 계산하는 계산기 3종을 한곳에서 확인하세요.",
+    "K-패스 환급액, 실업급여(구직급여), 연말정산 환급액, 연금저축·IRP 세액공제까지 2026년 기준으로 바로 계산하는 계산기 4종을 한곳에서 확인하세요.",
   alternates: { canonical: "/calc" },
 };
 

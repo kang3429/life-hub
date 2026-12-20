@@ -29,6 +29,18 @@ export const calculators: CalculatorMeta[] = [
     relatedPosts: ["k-pass-2026-guide", "multi-child-benefits-2026"],
   },
   {
+    slug: "unemployment",
+    href: "/calc/unemployment",
+    title: "실업급여(구직급여) 계산기",
+    shortTitle: "실업급여",
+    description:
+      "2026~2027년 이직일 기준. 이직일·나이·1일 소정근로시간·피보험기간·퇴직 전 3개월 임금을 넣으면 하한·상한과 소정급여일수(120~270일), 총 수급액, 조기재취업수당까지 계산합니다. 2027년 상한 시행령은 공포 전임을 표시합니다.",
+    emoji: "💼",
+    tags: ["실업급여", "구직급여", "2027"],
+    updated: "2026-12-20",
+    relatedPosts: ["unemployment-benefit-2026-2027", "minimum-wage-four-insurances-2027", "severance-pay-tax-irp-2026"],
+  },
+  {
     slug: "year-end-tax",
     href: "/calc/year-end-tax",
     title: "연말정산 환급액 계산기",

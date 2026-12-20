@@ -50,9 +50,9 @@ export default function AboutPage() {
           <li>
             ·{" "}
             <Link href="/calc" className="font-semibold text-brand-700 hover:underline">
-              계산기 3종
+              계산기 4종
             </Link>
-            : K-패스 환급액, 연말정산 환급액, 연금저축·IRP 세액공제
+            : K-패스 환급액, 실업급여, 연말정산 환급액, 연금저축·IRP 세액공제
           </li>
           <li>
             ·{" "}
