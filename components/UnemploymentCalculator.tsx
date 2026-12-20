@@ -106,7 +106,7 @@ export default function UnemploymentCalculator() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       {/* 입력 */}
-      <div className="rounded-2xl border border-ink-200/80 bg-white p-5 shadow-sm sm:p-6">
+      <div className="min-w-0 rounded-2xl border border-ink-200/80 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-base font-extrabold text-ink-900">내 조건 입력</h2>
         <p className="mt-1 text-[12px] leading-relaxed text-ink-500">
           입력한 값은 브라우저 밖으로 나가지 않습니다. 저장·전송하지 않습니다.
@@ -343,7 +343,7 @@ export default function UnemploymentCalculator() {
       </div>
 
       {/* 결과 */}
-      <div className="space-y-4 lg:sticky lg:top-20">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-20">
         <div className="rounded-2xl border border-brand-200 bg-gradient-to-b from-brand-50 to-white p-6 shadow-sm">
           <p className="text-[12px] font-bold uppercase tracking-wider text-brand-700">예상 1일 구직급여</p>
           <p className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
