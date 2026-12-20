@@ -16,18 +16,27 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "글을 찾을 수 없습니다" };
+  // 검색결과에 노출되는 제목·요약(seoTitle·seoDescription)을 우선 사용하고, 없으면 기존 값으로 돌아간다.
+  // 본문 H1과 목록 카드는 post.title·post.description을 그대로 쓴다.
+  const metaTitle = post.seoTitle ?? post.title;
+  const metaDescription = post.seoDescription ?? post.description;
   return {
-    title: post.title,
-    description: post.description,
+    title: metaTitle,
+    description: metaDescription,
     alternates: { canonical: `/posts/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.description,
+      title: metaTitle,
+      description: metaDescription,
       url: absoluteUrl(`/posts/${post.slug}`),
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: metaTitle,
+      description: metaDescription,
     },
   };
 }
@@ -43,7 +52,7 @@ export default async function PostPage({ params }: Params) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.description,
+    description: post.seoDescription ?? post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     author: { "@type": "Organization", name: site.author },

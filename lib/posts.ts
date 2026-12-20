@@ -11,6 +11,10 @@ export type PostMeta = {
   slug: string;
   title: string;
   description: string;
+  /** 검색결과 <title>·og:title에만 쓰는 짧은 제목(없으면 title 사용). 본문 H1은 title 유지. */
+  seoTitle?: string;
+  /** 검색결과 meta description에만 쓰는 요약(없으면 description 사용). */
+  seoDescription?: string;
   date: string;
   updated?: string;
   tags: string[];
@@ -32,6 +36,8 @@ function toMeta(slug: string, data: Record<string, unknown>): PostMeta {
     slug,
     title: String(data.title ?? slug),
     description: String(data.description ?? ""),
+    seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
+    seoDescription: data.seoDescription ? String(data.seoDescription) : undefined,
     date: String(data.date ?? "1970-01-01"),
     updated: data.updated ? String(data.updated) : undefined,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
