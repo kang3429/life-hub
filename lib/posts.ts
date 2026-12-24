@@ -20,6 +20,8 @@ export type PostMeta = {
   tags: string[];
   emoji?: string;
   featured?: boolean;
+  /** 본문 FAQ와 같은 질문·답변. 있으면 글 페이지에 FAQPage JSON-LD를 함께 렌더링합니다. */
+  faq?: { q: string; a: string }[];
 };
 
 export type Post = PostMeta & { contentHtml: string };
@@ -43,7 +45,16 @@ function toMeta(slug: string, data: Record<string, unknown>): PostMeta {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     emoji: data.emoji ? String(data.emoji) : undefined,
     featured: Boolean(data.featured),
+    faq: toFaq(data.faq),
   };
+}
+
+function toFaq(value: unknown): { q: string; a: string }[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const items = value
+    .map((item) => ({ q: String((item as { q?: unknown })?.q ?? "").trim(), a: String((item as { a?: unknown })?.a ?? "").trim() }))
+    .filter((item) => item.q && item.a);
+  return items.length > 0 ? items : undefined;
 }
 
 /** 모든 글의 메타데이터를 최신순으로 반환합니다. */

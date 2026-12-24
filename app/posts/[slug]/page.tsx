@@ -61,9 +61,26 @@ export default async function PostPage({ params }: Params) {
     inLanguage: "ko",
   };
 
+  // 글 frontmatter에 faq가 있는 글만 본문 FAQ와 같은 내용으로 FAQPage 구조화 데이터를 붙인다.
+  const faqJsonLd =
+    post.faq && post.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
+
   return (
     <article className="mx-auto max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      )}
 
       <nav className="text-[12px] font-medium text-ink-500">
         <Link href="/" className="hover:text-brand-700">
