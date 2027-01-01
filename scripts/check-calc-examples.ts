@@ -223,18 +223,14 @@ check("U 소정급여일수 35세·4년", insuredDaysOf(35, 48, false), 180);
   check("U① 2026 180일 총액", r.totalBenefit, 11_888_640);
 }
 {
-  // ① 2027-01-01 이직 · 월 300만원 (현행·개정안 모두 하한)
+  // ① 2027-01-01 이직 · 월 300만원 (기초일액 60% 58,696원 < 하한 68,480원)
   const r = unemp({ separationDate: "2027-01-01" });
   check("U① 2027 역일수", r.days3Months, 92);
-  check("U① 2027 1일(현행)", r.dailyBenefit, 68_480);
+  check("U① 2027 1일(하한)", r.dailyBenefit, 68_480);
+  check("U① 2027 적용", r.applied, "floor");
   check("U① 2027 180일 총액", r.totalBenefit, 12_326_400);
-  check("U① 2027 개정안 가정 1일", r.proposedDailyBenefit, 68_480);
   check("U① 2027 하루 차이", r.dailyBenefit - 66_048, 2_432);
   check("U① 2027 180일 차이", r.totalBenefit - 11_888_640, 437_760);
-
-  const proposed = unemp({ separationDate: "2027-01-01", scenario: "proposed" });
-  check("U① 2027 개정안 시나리오 1일", proposed.dailyBenefit, 68_480);
-  check("U① 2027 개정안 시나리오 총액", proposed.totalBenefit, 12_326_400);
 }
 {
   // ① 2026-12-31 이직 · 월 400만원
@@ -246,18 +242,13 @@ check("U 소정급여일수 35세·4년", insuredDaysOf(35, 48, false), 180);
   check("U① 2026 400만 총액", r.totalBenefit, 12_258_000);
 }
 {
-  // ① 2027-01-01 이직 · 월 400만원 (현행: 하한 역전 / 개정안 가정: 70,568)
+  // ① 2027-01-01 이직 · 월 400만원 → 상한 117,614원 × 60% = 70,568원, 180일 12,702,240원
   const r = unemp({ separationDate: "2027-01-01", wageTotal3Months: 12_000_000 });
-  check("U① 2027 400만 1일(현행)", r.dailyBenefit, 68_480);
-  check("U① 2027 400만 적용(현행)", r.applied, "floor");
-  check("U① 2027 400만 총액(현행)", r.totalBenefit, 12_326_400);
-  check("U① 2027 400만 개정안 참고", r.proposedDailyBenefit, 70_568);
-
-  const proposed = unemp({ separationDate: "2027-01-01", wageTotal3Months: 12_000_000, scenario: "proposed" });
-  check("U① 2027 400만 1일(개정안)", proposed.dailyBenefit, 70_568);
-  check("U① 2027 400만 적용(개정안)", proposed.applied, "ceiling");
-  check("U① 2027 400만 총액(개정안)", proposed.totalBenefit, 12_702_240);
-  check("U① 개정안 상한 기초일액", UNEMPLOYMENT_RULES[2027].proposedBaseDailyCap, 117_614);
+  check("U① 2027 400만 1일(상한)", r.dailyBenefit, 70_568);
+  check("U① 2027 400만 적용", r.applied, "ceiling");
+  check("U① 2027 400만 총액", r.totalBenefit, 12_702_240);
+  check("U① 2027 400만 2026년 대비 하루 차", r.dailyBenefit - 68_100, 2_468);
+  check("U① 2027 확정 상한 기초일액", UNEMPLOYMENT_RULES[2027].baseDailyCap, 117_614);
 }
 {
   // ② 단시간(6시간) · 2027-01-01

@@ -10,7 +10,6 @@ import {
   calculateEarlyReemployment,
   calculateUnemployment,
   formatWonPlain,
-  type CapScenario,
 } from "@/lib/unemployment";
 
 const won = (value: number) => `${formatWonPlain(value)}원`;
@@ -73,7 +72,6 @@ export default function UnemploymentCalculator() {
   const [days3Months, setDays3Months] = useState(0);
   const [monthlyOrdinaryWage, setMonthlyOrdinaryWage] = useState(0);
   const [receivedDays, setReceivedDays] = useState(0);
-  const [scenario, setScenario] = useState<CapScenario>("current");
 
   const insuredMonths = Math.max(0, insuredYears) * 12 + Math.max(0, Math.min(11, insuredMonthsExtra));
 
@@ -88,9 +86,8 @@ export default function UnemploymentCalculator() {
         wageTotal3Months,
         days3Months: days3Months > 0 ? days3Months : undefined,
         monthlyOrdinaryWage: monthlyOrdinaryWage > 0 ? monthlyOrdinaryWage : undefined,
-        scenario,
       }),
-    [separationDate, age, disabled, dailyHours, insuredMonths, wageTotal3Months, days3Months, monthlyOrdinaryWage, scenario],
+    [separationDate, age, disabled, dailyHours, insuredMonths, wageTotal3Months, days3Months, monthlyOrdinaryWage],
   );
 
   const early = useMemo(
@@ -98,9 +95,7 @@ export default function UnemploymentCalculator() {
     [result.dailyBenefit, result.insuredDays, receivedDays],
   );
 
-  const hasProposed = Boolean(result.rule.proposedBaseDailyCap);
   const is2027 = result.ruleYear === 2027;
-  const proposedCeiling = result.proposedCeilingDaily;
   const senior = result.senior;
 
   return (
@@ -271,7 +266,7 @@ export default function UnemploymentCalculator() {
 
         <details className="mt-5 rounded-xl border border-ink-200 bg-ink-50/50 px-4 py-3">
           <summary className="cursor-pointer text-[13px] font-bold text-ink-700">
-            통상임금 비교·역일수·2027 상한 시나리오 (선택)
+            통상임금 비교·역일수 직접 입력 (선택)
           </summary>
           <div className="mt-3 space-y-4">
             <MoneyInput
@@ -301,43 +296,6 @@ export default function UnemploymentCalculator() {
                 <span className="ml-1.5 shrink-0 text-sm font-semibold text-ink-500">일</span>
               </div>
             </div>
-
-            {hasProposed && (
-              <div>
-                <p className="text-[13px] font-bold text-ink-700">2027년 상한 시행령 기준</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-ink-500">
-                  2026-12-20 기준 상한 연동 시행령은 공포 전입니다. 현행 시행령과 입법예고안을 바꿔 볼 수 있습니다.
-                </p>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  {(
-                    [
-                      { id: "current", label: "현행 시행령 (공포 전)", sub: "기초일액 상한 113,500원" },
-                      { id: "proposed", label: "개정안 가정 (미확정)", sub: "상한 117,614원 → 70,568원" },
-                    ] as const
-                  ).map((option) => {
-                    const active = scenario === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => setScenario(option.id)}
-                        aria-pressed={active}
-                        className={`rounded-xl border px-3 py-2 text-left transition ${
-                          active
-                            ? "border-brand-500 bg-brand-50 ring-1 ring-brand-500"
-                            : "border-ink-200 bg-white hover:border-brand-300"
-                        }`}
-                      >
-                        <span className={`block text-[12px] font-bold ${active ? "text-brand-700" : "text-ink-900"}`}>
-                          {option.label}
-                        </span>
-                        <span className="mt-0.5 block text-[10.5px] text-ink-500">{option.sub}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
         </details>
       </div>
@@ -358,12 +316,12 @@ export default function UnemploymentCalculator() {
               {result.ruleYear}년 이직 기준
             </span>
             {is2027 ? (
-              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-                상한 시행령 공포 전 (2026-12-20 기준)
+              <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700 ring-1 ring-brand-200">
+                2027년 상한 확정 (대통령령 제37052호)
               </span>
             ) : (
               <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 ring-1 ring-brand-200">
-                배지 · 확정 기준
+                확정 기준
               </span>
             )}
           </div>
@@ -404,24 +362,11 @@ export default function UnemploymentCalculator() {
           </dl>
 
           {is2027 && (
-            <div className="mt-4 rounded-xl bg-amber-50 px-3 py-2.5 text-[12px] leading-relaxed text-amber-800">
-              {scenario === "current" ? (
-                <>
-                  2027년 상한 연동 시행령은 <strong className="font-bold">아직 공포 전</strong>이라 현행 시행령(기초일액 상한
-                  113,500원 → 1일 68,100원)으로 계산했습니다. 하한(68,480원)이 더 높아 제46조②에 따라 하한을 지급합니다.
-                  {hasProposed && (
-                    <>
-                      {" "}
-                      개정안이 그대로 공포되면 상한은 <strong className="font-bold">{won(proposedCeiling ?? 0)}</strong>이 됩니다.
-                    </>
-                  )}
-                </>
-              ) : (
-                <>
-                  입법예고안 산식(최저임금 10,700원 × 8시간 × 1,374/1,000 = 기초일액 상한 117,614원)을 적용한{" "}
-                  <strong className="font-bold">계산값</strong>입니다. 시행령 공포 전이므로 확정 금액이 아닙니다.
-                </>
-              )}
+            <div className="mt-4 rounded-xl bg-brand-50 px-3 py-2.5 text-[12px] leading-relaxed text-brand-900">
+              2027년 1월 1일 이후 이직 기준입니다. 기초일액 상한이 최저임금 10,700원 × 8시간 × 1.374 ={" "}
+              <strong className="font-bold">117,614원</strong>(원 미만 절사)으로 확정돼 1일 상한은{" "}
+              <strong className="font-bold">70,568원</strong>입니다(시행령 제68조①, 대통령령 제37052호, 2026-12-31 공포).
+              2026-12-31까지 이직한 사람은 종전 상한 68,100원이 적용됩니다(부칙 제2조).
             </div>
           )}
         </div>
@@ -552,7 +497,7 @@ export default function UnemploymentCalculator() {
             <li>
               <strong className="font-bold">② 상한 컷</strong> = 기초일액이{" "}
               {formatWonPlain(result.baseDailyCap)}원을 넘으면 그 금액으로 자릅니다(
-              {is2027 && scenario === "current" ? "2027년 현행 시행령, 공포 전" : `${result.ruleYear}년 시행령 제68조①`}).
+              {is2027 ? "2027년 시행령 제68조①, 대통령령 제37052호" : `${result.ruleYear}년 시행령 제68조①`}).
             </li>
             <li>
               <strong className="font-bold">③ 60%</strong> = 잘린 기초일액 × 60% = {won(result.sixtyPercent)}.
@@ -574,7 +519,6 @@ export default function UnemploymentCalculator() {
           )}
           <p className="mt-2 text-[11px] leading-relaxed text-ink-500">
             연도 상수 출처: {UNEMPLOYMENT_RULES[result.ruleYear].capSource}
-            {is2027 && hasProposed ? ` / ${UNEMPLOYMENT_RULES[2027].proposedCapSource}` : ""}
           </p>
         </details>
       </div>

@@ -12,21 +12,23 @@
  * - 고용보험법 제50조·별표 1(소정급여일수 120~270일), 제49조(대기기간 7일)
  * - 최저임금: 2025년 10,030원 / 2026년 10,320원 / 2027년 10,700원(고용노동부 고시 제2026-60호, 2026-08-05)
  * - 2026년 기초일액 상한 113,500원(대통령령 제36588호, 2026-09-18 시행), 1일 상한 68,100원
- * - 2027년: 하한 68,480원 확정(10,700 × 8시간 × 80%).
- *   상한은 시행령 제68조① 개정(입법예고, 고용노동부 공고 제2026-446호) 전이므로 현행 113,500원을 기본으로 하고,
- *   개정안 산식(최저임금 × 8시간 × 1,374/1,000 = 117,614원 → 60% = 70,568원)은 가정값으로 함께 제공한다.
- *   기준일 2026-12-20, 개정 시행령 공포 전.
+ * - 2027년: 하한 68,480원(10,700 × 8시간 × 80%), 상한은 최저임금 연동으로 확정.
+ *   고용보험법 시행령 제68조①(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행):
+ *   기초일액 상한 = 이직일 당시 최저임금 시간급 × 8시간 × 1.374 = 10,700 × 8 × 1.374 = 117,614.4원
+ *   (원 미만 절사 117,614원, 시행령에 별도 단수 규정 없음) → 1일 상한 117,614 × 60% = 70,568.4원 → 70,568원.
+ *   부칙 제2조: 이 영 시행 전(2026-12-31까지) 이직한 사람은 종전 규정(기초일액 113,500원, 1일 68,100원).
+ *   같은 시행령 제3조①: 고용보험 적용 제외 기준이 1개월 보수 80만원 미만으로 변경(2027-01-01 시행).
+ *   실업급여 보험료율 2.0%(노사 각 1.0%): 고용산재보험료징수법 시행령 제12조①2(대통령령 제37053호, 2026-12-31 공포, 2027-01-01 시행).
  * - 조기재취업수당: 구직급여일액 × 남은 소정급여일수 × 1/2, 남은 일수가 소정급여일수의 1/2 이상.
  *   지급 제외 임금액 월 300만원(고용노동부 고시 제2026-71호, 2026-11-01 이후 수급자격 인정 신청자).
  *
  * 주 6일 지급(법률 개정안, 국회 심의 중)은 확정되지 않아 계산 로직에 넣지 않는다.
  * 2028-01-01 이후 이직자부터는 이직 전 1년 보수 기준으로 바뀐다(법률 제21473호) — 이 계산기는 2025~2027년 이직일만 지원한다.
  *
- * 기준일: 2026-12-20
+ * 기준일: 2027-01-01
  */
 
-export type CapStatus = "확정" | "시행령 공포 전";
-export type CapScenario = "current" | "proposed";
+export type CapStatus = "확정";
 
 export type UnemploymentRule = {
   /** 적용 연도(이직일 기준) */
@@ -37,23 +39,16 @@ export type UnemploymentRule = {
   benefitRate: number;
   /** 최저구직급여일액 산정률(80%) */
   floorRate: number;
-  /** 현행 시행령 제68조①의 기초일액 상한(원) */
+  /** 시행령 제68조①에 따른 기초일액 상한(원) */
   baseDailyCap: number;
   /** 상한의 확정 여부 */
   capStatus: CapStatus;
   /** 상한 근거 */
   capSource: string;
-  /**
-   * 시행령 개정안(입법예고) 기준 기초일액 상한(원).
-   * 공포된 뒤에는 이 값을 baseDailyCap으로 옮기고 이 필드를 지우면 한 줄 교체로 끝난다.
-   */
-  proposedBaseDailyCap?: number;
-  proposedCapSource?: string;
 };
 
 /**
- * 연도별 상수. 2027년 상한 시행령이 공포되면 2027 객체의 baseDailyCap을
- * proposedBaseDailyCap(117,614) 값으로 바꾸고 capStatus를 "확정"으로 고치면 된다.
+ * 연도별 상수. 2027년 상한은 대통령령 제37052호로 확정돼 최저임금 × 8시간 × 1.374(= 117,614원)이다.
  */
 export const UNEMPLOYMENT_RULES: Record<number, UnemploymentRule> = {
   2025: {
@@ -79,13 +74,12 @@ export const UNEMPLOYMENT_RULES: Record<number, UnemploymentRule> = {
     minWageHourly: 10_700,
     benefitRate: 0.6,
     floorRate: 0.8,
-    // 2026-12-20 기준 시행령 개정 공포 전 — 현행 제68조① 113,500원이 그대로 유효하다.
-    baseDailyCap: 113_500,
-    capStatus: "시행령 공포 전",
-    capSource: "고용보험법 시행령 제68조①(현행, 대통령령 제36588호) — 2027년 개정 전",
-    // 개정안: 최저임금 10,700원 × 8시간 × 1,374/1,000 = 117,614원(원 미만 반올림)
-    proposedBaseDailyCap: 117_614,
-    proposedCapSource: "고용보험법 시행령 일부개정령안(고용노동부 공고 제2026-446호, 입법예고 2026-09-22~11-02, 공포 전)",
+    // 고용보험법 시행령 제68조①(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행)
+    // 최저임금 10,700원 × 8시간 × 1.374 = 117,614.4원(원 미만 절사) → 1일 상한 70,568원
+    baseDailyCap: 117_614,
+    capStatus: "확정",
+    capSource:
+      "고용보험법 시행령 제68조①(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행) — 최저임금 10,700원 × 8시간 × 1.374 = 117,614.4원(원 미만 절사)",
   },
 };
 
@@ -104,12 +98,8 @@ export function ruleYearOf(separationDate: string): number {
   return year;
 }
 
-export function getRule(separationDate: string, scenario: CapScenario = "current"): UnemploymentRule {
-  const base = UNEMPLOYMENT_RULES[ruleYearOf(separationDate)];
-  if (scenario === "proposed" && base.proposedBaseDailyCap) {
-    return { ...base, baseDailyCap: base.proposedBaseDailyCap };
-  }
-  return base;
+export function getRule(separationDate: string): UnemploymentRule {
+  return UNEMPLOYMENT_RULES[ruleYearOf(separationDate)];
 }
 
 /* ── 날짜 계산(UTC 기준으로 시간대 영향을 받지 않게 처리) ───────────── */
@@ -153,9 +143,8 @@ export function floorDailyBenefit(rule: UnemploymentRule, dailyHours: number): n
 }
 
 /** 상한 구직급여일액 = 기초일액 상한 × 60% */
-export function ceilingDailyBenefit(rule: UnemploymentRule, scenario: CapScenario = "current"): number {
-  const cap = scenario === "proposed" && rule.proposedBaseDailyCap ? rule.proposedBaseDailyCap : rule.baseDailyCap;
-  return Math.round(cap * rule.benefitRate);
+export function ceilingDailyBenefit(rule: UnemploymentRule): number {
+  return Math.round(rule.baseDailyCap * rule.benefitRate);
 }
 
 function clampHours(hours: number): number {
@@ -216,8 +205,6 @@ export type UnemploymentInput = {
   days3Months?: number;
   /** 월 통상임금(원, 선택). 입력하면 1일 통상임금(월 × 8 ÷ 209)과 비교한다. */
   monthlyOrdinaryWage?: number;
-  /** 2027년 상한 시행령 개정안 가정 여부(기본 current = 현행 시행령) */
-  scenario?: CapScenario;
 };
 
 export type AppliedLimit = "floor" | "sixty" | "ceiling";
@@ -225,7 +212,6 @@ export type AppliedLimit = "floor" | "sixty" | "ceiling";
 export type UnemploymentResult = {
   ruleYear: number;
   rule: UnemploymentRule;
-  scenario: CapScenario;
   capStatus: CapStatus;
   /** 화면·표시용 기준 연도. 지원 범위 밖이면 ruleYear와 실제 연도가 다를 수 있다. */
   separationYear: number;
@@ -249,9 +235,6 @@ export type UnemploymentResult = {
   insuredBand: InsuredBand;
   totalBenefit: number;
   monthlyBenefit: number;
-  /** 같은 조건에서 시행령 개정안 기준 1일 금액(2027년만 제공) */
-  proposedDailyBenefit?: number;
-  proposedCeilingDaily?: number;
   notes: string[];
 };
 
@@ -259,9 +242,8 @@ const safeAmount = (value: number | undefined): number =>
   Number.isFinite(value) && (value as number) > 0 ? Math.floor(value as number) : 0;
 
 export function calculateUnemployment(input: UnemploymentInput): UnemploymentResult {
-  const scenario: CapScenario = input.scenario === "proposed" ? "proposed" : "current";
   const separationYear = Number(input.separationDate.slice(0, 4)) || LATEST_RULE_YEAR;
-  const rule = getRule(input.separationDate, scenario);
+  const rule = getRule(input.separationDate);
   const outOfRange = separationYear < EARLIEST_RULE_YEAR || separationYear > LATEST_RULE_YEAR;
 
   const dailyHours = clampHours(input.dailyHours);
@@ -279,7 +261,7 @@ export function calculateUnemployment(input: UnemploymentInput): UnemploymentRes
 
   // 제45조① 단서: 3개월 평균임금이 통상임금보다 적으면 통상임금을 기초일액으로 본다.
   const baseDailyWage = ordinaryApplied ? (ordinaryDailyWage as number) : averageDailyWage;
-  const cap = scenario === "proposed" && rule.proposedBaseDailyCap ? rule.proposedBaseDailyCap : rule.baseDailyCap;
+  const cap = rule.baseDailyCap;
   const cappedBaseDailyWage = Math.min(baseDailyWage, cap);
   // 기초일액의 60% (통상 원 미만은 반올림)
   const sixtyPercent = Math.round(cappedBaseDailyWage * rule.benefitRate);
@@ -307,8 +289,10 @@ export function calculateUnemployment(input: UnemploymentInput): UnemploymentRes
         : "2025년 이전 이직일은 지원하지 않아 2025년 기준으로 계산했습니다. 실제 금액은 고용센터에 확인하세요.",
     );
   }
-  if (rule.proposedBaseDailyCap) {
-    notes.push("2027년 상한은 시행령 개정 공포 전입니다. 현행 시행령(68,100원)대로면 제46조②에 따라 하한 68,480원이 적용됩니다.");
+  if (rule.year === 2027) {
+    notes.push(
+      "2027년 이직자는 기초일액 상한이 최저임금 10,700원 × 8시간 × 1.374 = 117,614원(원 미만 절사)으로 확정돼 1일 상한이 70,568원입니다(시행령 제68조①, 대통령령 제37052호). 2026-12-31까지 이직한 사람은 종전 상한 68,100원이 적용됩니다(부칙 제2조).",
+    );
   }
   if (ordinaryApplied) {
     notes.push("3개월 평균임금이 통상임금보다 낮아 통상임금(월 × 8 ÷ 209)을 기초일액으로 적용했습니다(제45조① 단서).");
@@ -321,19 +305,9 @@ export function calculateUnemployment(input: UnemploymentInput): UnemploymentRes
   const totalBenefit = dailyBenefit * insuredDays;
   const monthlyBenefit = dailyBenefit * 30;
 
-  let proposedDailyBenefit: number | undefined;
-  let proposedCeilingDaily: number | undefined;
-  if (rule.proposedBaseDailyCap) {
-    const pCap = rule.proposedBaseDailyCap;
-    proposedCeilingDaily = Math.round(pCap * rule.benefitRate);
-    const pSixty = Math.round(Math.min(baseDailyWage, pCap) * rule.benefitRate);
-    proposedDailyBenefit = Math.max(pSixty, floorDaily);
-  }
-
   return {
     ruleYear: rule.year,
     rule,
-    scenario,
     capStatus: rule.capStatus,
     separationYear,
     outOfRange,
@@ -356,8 +330,6 @@ export function calculateUnemployment(input: UnemploymentInput): UnemploymentRes
     insuredBand,
     totalBenefit,
     monthlyBenefit,
-    proposedDailyBenefit,
-    proposedCeilingDaily,
     notes,
   };
 }
